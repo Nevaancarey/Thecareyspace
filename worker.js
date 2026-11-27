@@ -1,3 +1,7 @@
+// Set to true to show Academic Journey, Taking the Lead, Recognition and Perspective again.
+const SHOW_OTHER_PAGES = false;
+const HIDDEN_PATHS = ['/academic','/academic.html','/lead','/lead.html','/recognition','/recognition.html','/perspective','/perspective.html','/build','/build.html'];
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -27,6 +31,11 @@ export default {
         status: 401,
         headers: { 'Content-Type': 'text/html' }
       });
+    }
+
+    // Other pages are hidden for now: send visitors to the home page
+    if (!SHOW_OTHER_PAGES && HIDDEN_PATHS.includes(url.pathname.replace(/\/+$/, ''))) {
+      return Response.redirect(url.origin + '/', 302);
     }
 
     // If not logged in, show the gate instead of the real site
