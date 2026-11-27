@@ -248,11 +248,71 @@
           <a href="#" class="card-summary">
             <span class="mono">CIPQ - NOV 2025 - ONGOING</span>
             <h3>Solar Integration in Mini Quadcopters</h3>
-            <p>Independent research into the impact of solar integration on quadcopter flight time and power efficiency under measured wind, temperature, and humidity conditions - culminating in a 5,000-word report.</p>
+            <p>Independent research into whether solar panels can extend an F450 quadcopter's hover time. Ten days of paired outdoor flights gave a clear, measured answer: a net loss of about 11%. The work is written up as a 5,000-word report.</p>
             <span class="card-toggle">View full project details &#9662;</span>
           </a>
           <div class="card-details">
-            <p>Full project details coming soon.</p>
+            <p><strong>Programme:</strong> Cambridge International Project Qualification (IPQ 9980), independent research</p>
+            <p><strong>Role:</strong> Sole researcher: built the quadcopter and solar array, designed the experiment, flew and measured every test, and analysed the data</p>
+            <p><strong>Output:</strong> 5,000-word research report</p>
+
+            <h4>Research Question:</h4>
+            <p>What is the impact of adding solar panels on the hover endurance of an F450-class quadcopter, measured by the difference in hover time on a fully charged 12.6 V LiPo battery until it drops to 11.1 V, with and without a solar array, under recorded real-world temperature, wind speed and solar-irradiance conditions?</p>
+
+            <h4>Why This Project:</h4>
+            <p>Over two years of building quadcopters on Arduino and Pixhawk, my flight time never went beyond about 15 minutes. I found this is an intrinsic limit of multirotors, and that adding more battery stops helping because of its own weight. That led me to ask whether solar power could supplement the battery. Most solar UAVs are fixed-wing aircraft, and there is little data for hobby-class multirotors such as the F450. This investigation tries to fill that gap.</p>
+
+            <h4>What I Built:</h4>
+            <ul>
+              <li><strong>The quadcopter.</strong> An F450 frame with a Pixhawk 2.4.8 flight controller, four A2212 1000 KV motors, 30 A ESCs, 8045 propellers and one 3S 2200 mAh LiPo battery, flown in Loiter mode at about 1.5 m.</li>
+              <li><strong>The solar array.</strong> Six 5 V, 70 &times; 70 mm polycrystalline panels (rated about 3 W together) on a lightweight foam-board frame, with two 2,200 &micro;F smoothing capacitors and an LM2596 buck converter stepping the voltage down to 12.6 V. With converter, capacitors and wiring, it added 110 g. The frame is detachable, so I could fly with and without it.</li>
+              <li><strong>The measurement set-up.</strong> An Arduino Uno with an INA219 sensor logged the array's voltage and current. The Pixhawk logged battery voltage and current, and a handheld anemometer recorded wind and temperature.</li>
+            </ul>
+
+            <h4>How I Tested It:</h4>
+            <p>Each day I flew one control flight and one flight with the array mounted, using the same battery, the same site and the same 11:00&ndash;13:00 window, so weather and battery ageing affected both equally. Each flight ended when the battery reached 11.1 V. Flights were rejected if the wind averaged above 3 m/s or the irradiance fell below 500 W/m&sup2;. Because the array was carried but not connected, I measured its power output separately and added it back by calculation. This is a best-case estimate that ignores wiring and conversion losses.</p>
+
+            <h4>Results:</h4>
+            <table class="card-cost-table card-left-table">
+              <thead>
+                <tr><th>Measure (mean of 8 valid days)</th><th>Value</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Hover time, control</td><td>544 s</td></tr>
+                <tr><td>Hover time, array mounted</td><td>480 s</td></tr>
+                <tr><td>Extra power to carry the array</td><td>+23.7 W</td></tr>
+                <tr><td>Power the array generated</td><td>0.69 W</td></tr>
+                <tr><td>Predicted hover time with solar power added back</td><td>482 s</td></tr>
+                <tr><td>Net change in hover time</td><td>&minus;11.2%</td></tr>
+              </tbody>
+            </table>
+            <p>Solar integration shortened the flight. Carrying the array cost about 34 times more power than it produced, so it recovered only around 2 s of the 63 s lost. Two of the ten days were removed from the analysis: a loose connection forced a landing on one, and a passing cloud cut the solar output on another.</p>
+            <p>To break even, the array would need to produce about 0.22 W for every gram it adds. Mine produced about 0.006 W per gram. Even at 25% efficiency and full sunlight, the same area could only give about 7.35 W, so a result like this cannot be rescued on a standard F450 frame.</p>
+
+            <h4>Challenges &amp; How I Handled Them:</h4>
+            <ol>
+              <li><strong>Connecting the array to the battery</strong>
+                <ul>
+                  <li>Challenge: my first plan was to charge the battery from the array in flight, but a LiPo needs constant-current, constant-voltage balanced charging and my buck converter cannot do that. A parallel power path would have needed a new circuit and more cost and time than the project allowed.</li>
+                  <li>Solution: I mounted the array without connecting it, measured its output separately, and combined the two data sets by calculation. The mass penalty is still captured directly in the flights.</li>
+                </ul></li>
+              <li><strong>Fitting panels on an F450</strong>
+                <ul>
+                  <li>Challenge: the frame has very little usable area, and the array could not block the propellers' airflow.</li>
+                  <li>Solution: I mounted the array on a foam-board frame lowered around the flight controller, and moved from 10-inch to 8-inch propellers to make room for it.</li>
+                </ul></li>
+              <li><strong>Measuring the array's current</strong>
+                <ul>
+                  <li>Challenge: I had no way to log the panels' current output.</li>
+                  <li>Solution: I built an Arduino-based measurement circuit with an INA219 sensor that logged the data to a spreadsheet.</li>
+                </ul></li>
+            </ol>
+
+            <h4>Limitations &amp; Next Steps:</h4>
+            <p>The study covers ten days at one site in one season, uses polycrystalline panels without an MPPT controller, and takes irradiance from an hourly dataset about 5 km away. The negative result holds even under best-case assumptions. Next steps would be high-efficiency monocrystalline cells, a larger array on a purpose-designed frame, and a verified parallel power circuit with proper charge control.</p>
+
+            <h4>What I Learned:</h4>
+            <p>I learned to question every assumption and test it against real data. I understood why solar panels suit fixed-wing aircraft so well but struggle on multirotors, and that the drone and its solar system must be designed together to get a positive result. I started looking for a simple fix and ended with a deeper understanding of why the problem is so hard.</p>
           </div>
         </div>
 
