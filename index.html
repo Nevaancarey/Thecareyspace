@@ -333,7 +333,7 @@
 
             <h4>Background:</h4>
             <p>Titan, Saturn's largest moon, has a thick nitrogen atmosphere, stable liquid bodies on its surface and rich organic chemistry. That makes it one of the most Earth-like, potentially prebiotic places in the outer solar system. It is also very hard to work in: surface temperature is about 94 K (&minus;179 &deg;C), gravity is about 1.352 m/s&sup2; (roughly one-seventh of Earth's), sunlight is weak and the air is hazy.</p>
-            <p>We compared several Titan craters and its labyrinth terrain, and chose <strong>Sinlap crater</strong>. It is young and well preserved, with a mostly flat floor and a manageable rim of about 16&deg;. Its bright ejecta is water ice mixed with tholin-like organics, which gives clear sampling targets. The labyrinth terrain, by contrast, is eroded and cut by deep fractures, which makes it dangerous to land in.</p>
+            <p>We compared several Titan craters and its labyrinth terrain, and chose <strong>Sinlap crater</strong>. It is young and well preserved, with a mostly flat floor, a rim of about 16&deg; and a floor and interior slopes of only 2&ndash;5&deg;. Its bright ejecta is water ice mixed with tholin-like organics, which gives clear sampling targets. The labyrinth terrain, by contrast, is eroded and cut by deep fractures, which makes it dangerous to land in.</p>
             </div>
 
             <h4>The Engineering Challenge:</h4>
@@ -353,8 +353,8 @@
               <div class="tech-stat"><strong>94 K</strong><span>Titan's surface temperature (&minus;179 &deg;C)</span></div>
               <div class="tech-stat"><strong>1.352 m/s&sup2;</strong><span>Titan's gravity, about one-seventh of Earth's</span></div>
               <div class="tech-stat"><strong>8 rotors</strong><span>four arms, each with a coaxial pair</span></div>
-              <div class="tech-stat"><strong>118 N</strong><span>maximum thrust per motor, at 339 rpm</span></div>
-              <div class="tech-stat"><strong>3,552 W</strong><span>maximum total power draw</span></div>
+              <div class="tech-stat"><strong>126 N</strong><span>maximum thrust per motor, at 350 rpm</span></div>
+              <div class="tech-stat"><strong>3,913 W</strong><span>maximum total power draw</span></div>
               <div class="tech-stat"><strong>120&deg;</strong><span>tight turn of the VineBot's tip</span></div>
             </div>
             <table class="card-cost-table card-left-table">
@@ -374,9 +374,9 @@
 
             <h4>My Contribution:</h4>
             <div class="card-subheading">As Engineering Team member: rotorcraft configuration</div>
-            <p>Because of my earlier experience building and flying drones, I was the team member who worked on the rotorcraft configuration. I compared eight layouts (coaxial twin, tricopter, and standard and coaxial quadcopters, hexacopters and octocopters) in four steps:</p>
+            <p>Because of my earlier experience building and flying drones, I was the team member who worked on the rotorcraft configuration. I compared seven layouts (coaxial twin, tricopter, standard quadcopter, hexacopter and octocopter, coaxial hexacopter and coaxial octocopter) in four steps:</p>
             <ol>
-              <li><strong>Mass.</strong> I built a mass budget for each layout (below), with a 15% margin as NASA recommends.</li>
+              <li><strong>Mass.</strong> I built a mass budget for each layout (below), with a 15% margin as NASA recommends. Structure scales with the number of arms and rotors with the number of rotors, so a coaxial layout, which carries its rotors on fewer arms, is lighter than a standard layout with the same number of rotors.</li>
               <li><strong>Weight on Titan.</strong> W = m &times; g, with g = 1.352 m/s&sup2;.</li>
               <li><strong>Thrust and rpm.</strong> Hover thrust equals weight, and we sized maximum thrust at 2.5 times hover for agility, using 0.5 m carbon-fibre propellers. I solved T = C<sub>T</sub> &middot; &rho; &middot; A &middot; (&omega;R)&sup2; for rpm, with &omega; = 2&pi; &times; rpm / 60.</li>
               <li><strong>Power.</strong> From each thrust I calculated hover power, P = T<sup>3/2</sup> / &radic;(2&rho;A), at maximum thrust and at 60% for cruising.</li>
@@ -386,7 +386,8 @@
                 <tr><th>Mass budget item</th><th>Mass</th></tr>
               </thead>
               <tbody>
-                <tr><td>Structure and thermal insulation (silica aerogel)</td><td>40 kg</td></tr>
+                <tr><td>Body and thermal insulation (silica aerogel)</td><td>16 kg</td></tr>
+                <tr><td>Arms (carbon-fibre arm, motor mount, fold joint, harness, insulation)</td><td>3 kg per arm</td></tr>
                 <tr><td>Avionics (dual RAD750 computers, IMUs, navigation sensors)</td><td>15 kg</td></tr>
                 <tr><td>Hazard cameras (LiDAR scanner, cameras, gimbal, dust covers, insulation)</td><td>15 kg</td></tr>
                 <tr><td>Sample collector (the maximum allowed)</td><td>30 kg</td></tr>
@@ -402,14 +403,14 @@
                 <tr><th>Layout</th><th>Max thrust per motor</th><th>Max rpm</th><th>Max total power</th><th>MMRTGs needed alone</th></tr>
               </thead>
               <tbody>
-                <tr><td>Standard quadcopter</td><td>231 N</td><td>474</td><td>4,867 W</td><td>45</td></tr>
-                <tr><td>Standard hexacopter</td><td>165 N</td><td>401</td><td>4,410 W</td><td>40</td></tr>
-                <tr><td>Coaxial hexacopter</td><td>153 N</td><td>386</td><td>3,936 W</td><td>36</td></tr>
-                <tr><td>Standard octocopter</td><td>132 N</td><td>358</td><td>4,208 W</td><td>39</td></tr>
-                <tr class="row-best"><td>Coaxial octocopter (chosen)</td><td>118 N</td><td>339</td><td>3,552 W</td><td>33</td></tr>
+                <tr><td>Standard quadcopter</td><td>221 N</td><td>463</td><td>4,536 W</td><td>42</td></tr>
+                <tr><td>Standard hexacopter</td><td>161 N</td><td>396</td><td>4,252 W</td><td>39</td></tr>
+                <tr><td>Coaxial hexacopter</td><td>96 N</td><td>306</td><td>3,921 W</td><td>36</td></tr>
+                <tr><td>Standard octocopter</td><td>132 N</td><td>358</td><td>4,178 W</td><td>38</td></tr>
+                <tr class="row-best"><td>Coaxial octocopter (chosen)</td><td>126 N</td><td>350</td><td>3,913 W</td><td>36</td></tr>
               </tbody>
             </table>
-            <p>Against a standard quadcopter, the coaxial octocopter needs about half the thrust per motor, about 28% lower rpm and about 27% less total power.</p>
+            <p>Against a standard quadcopter, the coaxial octocopter needs about 43% less thrust per motor, about 24% lower rpm and about 14% less total power. It uses about 6% less power than a standard octocopter and about the same as a coaxial hexacopter, so it was chosen for its redundancy and compact footprint rather than power alone.</p>
             <div class="card-subheading">Why the others lost</div>
             <ul>
               <li><strong>Coaxial twin:</strong> unstable on soft ground and has no redundancy.</li>
@@ -420,7 +421,7 @@
               <li><strong>Coaxial octocopter:</strong> the highest rotor redundancy in a compact footprint. The cost is extra weight and complex wiring.</li>
             </ul>
             <div class="card-subheading">Power source</div>
-            <p>RTGs alone would need an impractical 33 MMRTGs (about 1,485 kg), so we chose a hybrid. Generation 3 LSE134 Li-ion cells supply the high-power bursts, and an MMRTG, the type used on Cassini and planned for Dragonfly, supplies steady baseline power and recharges the battery.</p>
+            <p>RTGs alone would need an impractical 36 MMRTGs (about 1,620 kg), so we chose a hybrid. Generation 3 LSE134 Li-ion cells supply the high-power bursts, and an MMRTG, the type used on Curiosity and Perseverance and planned for Dragonfly, supplies steady baseline power and recharges the battery.</p>
             <div class="card-subheading">Research and support beyond the rotorcraft</div>
             <p>I also researched, and assisted teammates with, four other parts of the mission: hazard detection, the entry sequence, the trajectory, and the surface analysis and site selection.</p>
             <div class="card-subheading">As Team Leader</div>
@@ -440,7 +441,7 @@
                   <tr><td>Hano</td><td>Medium-high science, but an uneven floor and less spectral contrast</td></tr>
                   <tr><td>Ksa</td><td>Old and infilled, with dune intrusion and weak ice signal</td></tr>
                   <tr><td>Forseti</td><td>Easiest flight and fewest slope hazards, but low science return</td></tr>
-                  <tr class="row-best"><td>Sinlap (chosen)</td><td>About 80 km wide, young and well preserved, flat floor, rim about 16&deg;, bright ice-and-organics ejecta for clear targets. Main hazard is mobile dunes on the western rim</td></tr>
+                  <tr class="row-best"><td>Sinlap (chosen)</td><td>About 80 km wide, young and well preserved, flat floor, rim about 16&deg; with floor and interior slopes of only 2&ndash;5&deg;, bright ice-and-organics ejecta for clear targets. Main hazard is mobile dunes on the western rim</td></tr>
                   <tr><td>Afekan</td><td>Large, but old and heavily infilled</td></tr>
                   <tr><td>Soi</td><td>Shallow and degraded, mostly dark sediment, with little exposed ice</td></tr>
                 </tbody>
@@ -477,8 +478,8 @@
               <summary><span class="ta-title">Power</span><span class="ta-key">Li-ion for the bursts, an RTG for the baseline</span></summary>
               <ul>
                 <li>A hybrid of a lithium-ion battery and a multi-mission RTG that recharges the battery between flights.</li>
-                <li>Coaxial octocopter estimate: 444 W per motor and 3,552 W total at maximum, with about 2,131 W for cruising.</li>
-                <li>A full charge takes about 33 hours, and a 30-minute, 40 km flight needs about 10 hours of charging.</li>
+                <li>Coaxial octocopter estimate: 489 W per motor and 3,913 W total at maximum, with about 2,348 W for cruising.</li>
+                <li>A full charge takes about 36 hours, and a 30-minute, 40 km flight needs about 11 hours of charging.</li>
               </ul>
             </details>
             <details class="tech-acc">
