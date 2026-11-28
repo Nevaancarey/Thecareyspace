@@ -666,3 +666,5 @@
   .ppt-link a{color:#0B7BC9; font-weight:700; text-decoration:underline;}
   .ppt-link a:hover{color:#075a94;}
   .reco-fig figcaption{font-weight:700; color:#12305F;}
+
+  .ye-fig video{width:100%; display:block; border:1px solid var(--line); border-radius:2px; box-shadow:0 4px 12px rgba(16,30,51,0.12); background:#0b1220;}
