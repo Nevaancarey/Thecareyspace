@@ -658,7 +658,7 @@
             </table>
 
             <h4>Problems I Solved:</h4>
-            <p>Nine of the hardest problems, ranked by how badly they affected the product and how big the fix was. Tap one to open it.</p>
+            <p>Ten of the hardest problems, ranked by how badly they affected the product and how big the fix was. Tap one to open it.</p>
             <details class="tech-acc">
               <summary><span class="ta-title">1. Crash loop with almost no memory left</span><span class="ta-key">The device could not run with every feature on</span></summary>
               <ul>
@@ -723,8 +723,16 @@
                 <li><strong>Fix:</strong> I advertised the app&rsquo;s UUID and moved the device name into the scan response. I also polled the connection state instead of using callbacks, which changed between library versions.</li>
               </ul>
             </details>
-                        <details class="tech-acc">
-              <summary><span class="ta-title">9. SD failed again with plenty of memory free</span><span class="ta-key">It looked like a repeat, but wasn&rsquo;t RAM</span></summary>
+            <details class="tech-acc">
+              <summary><span class="ta-title">9. Repeating &ldquo;hills&rdquo; in the EEG</span><span class="ta-key">Not heartbeat, breathing or the cloud upload</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> The EEG showed a group of three hills every 2&ndash;3 seconds.</li>
+                <li><strong>Cause:</strong> I ruled out the heartbeat, breathing and ThingSpeak. The pattern matched the status LED&rsquo;s &ldquo;three flashes every two seconds&rdquo; code, which signals an SD failure and drew current from the shared 3.3 V supply.</li>
+                <li><strong>Fix:</strong> Fixing the SD fault removed the pattern, and a capacitor on the sensors&rsquo; supply helps further.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">10. SD failed again with plenty of memory free</span><span class="ta-key">It looked like a repeat, but wasn&rsquo;t RAM</span></summary>
               <ul>
                 <li><strong>Problem:</strong> After the Bluetooth change, the SD card failed again.</li>
                 <li><strong>Cause:</strong> A new debug line showed 168 KB of free heap, so memory was not the cause. The card itself was stuck, and pressing reset does not reset it.</li>
