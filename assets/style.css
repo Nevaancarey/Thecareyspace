@@ -661,3 +661,7 @@
   .side-stack .deck-side{float:none; width:100%; max-width:100%; margin:0 0 16px;}
   .side-stack .reco-fig{float:none; width:100%; margin:0;}
   @media (max-width:760px){ .side-stack{float:none; width:100%; margin:0 0 14px;} }
+
+  .ppt-link{margin:26px 0 8px; font-weight:700; font-size:calc(1em + 4pt); line-height:1.3;}
+  .ppt-link a{color:#0B7BC9; font-weight:700; text-decoration:underline;}
+  .ppt-link a:hover{color:#075a94;}
