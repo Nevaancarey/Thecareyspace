@@ -580,3 +580,11 @@
   .doc-viewer.doc-fullscreen .doc-scroll{flex:1; height:auto;}
   body.doc-lock{overflow:hidden;}
   @media (max-width:600px){ .doc-scroll{height:440px;} .doc-count{display:none;} }
+
+  .doc-side{float:right; width:46%; max-width:46%; margin:0 0 14px 22px;}
+  .doc-side .doc-viewer{margin:0;}
+  .doc-side .doc-scroll{height:380px;}
+  .doc-side .doc-bar{padding:8px 10px;}
+  .doc-side .doc-count{display:none;}
+  .doc-side .doc-foot{font-size:0.68rem;}
+  @media (max-width:760px){ .doc-side{float:none; width:100%; max-width:100%; margin:0 0 14px;} .doc-side .doc-scroll{height:420px;} }
