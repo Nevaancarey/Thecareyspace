@@ -353,13 +353,21 @@
             <ul>
               <li><strong>Fly between sites</strong> - a rotorcraft sized for Titan's dense air and low gravity.</li>
               <li><strong>Land anywhere</strong> - adaptive landing pads for ice, mud, rock and slopes.</li>
-              <li><strong>Collect in two new ways</strong> - one method for solid samples and one for fine dust.</li>
+              <li><strong>Collect in two ways new to Titan</strong> - one method for solid samples and one for fine dust.</li>
               <li><strong>Preserve</strong> - keep samples cryogenic from collection to the orbiter.</li>
               <li><strong>Power it</strong> - a hybrid of lithium-ion battery and RTG.</li>
             </ul>
 
             <h4>What We Built:</h4>
-            <p>S.H.A.N.I. is a concept design for an autonomous <strong>coaxial octocopter</strong> (four arms, each with a pair of coaxial rotors) that flies between sampling sites and carries what it collects to an orbiting service module.</p>
+            <p>S.H.A.N.I. is a concept design for an autonomous <strong>coaxial octocopter</strong> (four arms, each with a pair of coaxial rotors) that flies between sampling sites and carries what it collects to an orbiting service module. It only collects and transports: analysis happens on the orbiter, and nothing is returned to Earth.</p>
+            <div class="tech-stats">
+              <div class="tech-stat"><strong>94 K</strong><span>Titan's surface temperature (&minus;179 &deg;C)</span></div>
+              <div class="tech-stat"><strong>1.352 m/s&sup2;</strong><span>Titan's gravity, about one-seventh of Earth's</span></div>
+              <div class="tech-stat"><strong>8 rotors</strong><span>four arms, each with a coaxial pair</span></div>
+              <div class="tech-stat"><strong>118 N</strong><span>maximum thrust per motor, at 339 rpm</span></div>
+              <div class="tech-stat"><strong>3,552 W</strong><span>maximum total power draw</span></div>
+              <div class="tech-stat"><strong>120&deg;</strong><span>tight turn of the VineBot's tip</span></div>
+            </div>
             <table class="card-cost-table card-left-table">
               <thead>
                 <tr><th>System</th><th>Purpose</th></tr>
@@ -376,81 +384,162 @@
             <!-- SHANI: space for photos / video (What We Built) -->
 
             <h4>My Contribution:</h4>
-            <div class="card-subheading">As Engineering Team member and rotorcraft design lead</div>
-            <p>I led the choice of the flying platform:</p>
+            <div class="card-subheading">As Engineering Team member: rotorcraft configuration</div>
+            <p>Because of my earlier experience building and flying drones, I was the team member who worked on the rotorcraft configuration. I compared eight layouts (coaxial twin, tricopter, and standard and coaxial quadcopters, hexacopters and octocopters) in four steps:</p>
+            <ol>
+              <li><strong>Mass.</strong> I built a mass budget for each layout (below), with a 15% margin as NASA recommends.</li>
+              <li><strong>Weight on Titan.</strong> W = m &times; g, with g = 1.352 m/s&sup2;.</li>
+              <li><strong>Thrust and rpm.</strong> Hover thrust equals weight, and we sized maximum thrust at 2.5 times hover for agility, using 0.5 m carbon-fibre propellers. I solved T = C<sub>T</sub> &middot; &rho; &middot; A &middot; (&omega;R)&sup2; for rpm, with &omega; = 2&pi; &times; rpm / 60.</li>
+              <li><strong>Power.</strong> From each thrust I calculated hover power, P = T<sup>3/2</sup> / &radic;(2&rho;A), at maximum thrust and at 60% for cruising.</li>
+            </ol>
+            <table class="card-cost-table card-left-table">
+              <thead>
+                <tr><th>Mass budget item</th><th>Mass</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Structure and thermal insulation (silica aerogel)</td><td>40 kg</td></tr>
+                <tr><td>Avionics (dual RAD750 computers, IMUs, navigation sensors)</td><td>15 kg</td></tr>
+                <tr><td>Hazard cameras (LiDAR scanner, cameras, gimbal, dust covers, insulation)</td><td>15 kg</td></tr>
+                <tr><td>Sample collector (the maximum allowed)</td><td>30 kg</td></tr>
+                <tr><td>Cryogenic storage</td><td>30 kg</td></tr>
+                <tr><td>Li-Ion battery</td><td>32 kg</td></tr>
+                <tr><td>RTG power system (about 100&ndash;125 W)</td><td>45 kg</td></tr>
+                <tr><td>Rotors, motors and ESCs</td><td>8 kg per rotor</td></tr>
+              </tbody>
+            </table>
+            <div class="card-subheading">What the numbers showed</div>
+            <table class="card-cost-table card-left-table tech-compare">
+              <thead>
+                <tr><th>Layout</th><th>Max thrust per motor</th><th>Max rpm</th><th>Max total power</th><th>MMRTGs needed alone</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Standard quadcopter</td><td>231 N</td><td>474</td><td>4,867 W</td><td>45</td></tr>
+                <tr><td>Standard hexacopter</td><td>165 N</td><td>401</td><td>4,410 W</td><td>40</td></tr>
+                <tr><td>Coaxial hexacopter</td><td>153 N</td><td>386</td><td>3,936 W</td><td>36</td></tr>
+                <tr><td>Standard octocopter</td><td>132 N</td><td>358</td><td>4,208 W</td><td>39</td></tr>
+                <tr class="row-best"><td>Coaxial octocopter (chosen)</td><td>118 N</td><td>339</td><td>3,552 W</td><td>33</td></tr>
+              </tbody>
+            </table>
+            <p>Against a standard quadcopter, the coaxial octocopter needs about half the thrust per motor, about 28% lower rpm and about 27% less total power.</p>
+            <div class="card-subheading">Why the others lost</div>
             <ul>
-              <li>We built a mass budget for each layout. It included 40 kg for structure and insulation, 15 kg for avionics, 15 kg for hazard cameras, 30 kg for the sample collector, 30 kg for cryogenic storage, a 32 kg Li-Ion battery and a 45 kg RTG power system, plus a 15% margin.</li>
-              <li>We converted that to weight on Titan using W = m &times; g.</li>
-              <li>We then worked out the thrust and motor rpm each configuration needs, for the coaxial twin, tricopter, quadcopter, hexacopter and octocopter, standard and coaxial.</li>
-              <li>The coaxial octocopter came out best, needing 118 N and 339 rpm per motor against 231 N and 474 rpm for a standard quadcopter.</li>
-              <li>We chose an MMRTG as the power source, the type used on Cassini and planned for Dragonfly.</li>
+              <li><strong>Coaxial twin:</strong> unstable on soft ground and has no redundancy.</li>
+              <li><strong>Tricopter:</strong> the least stable, and one rotor failure ends the mission.</li>
+              <li><strong>Quadcopters:</strong> no redundancy, and limited sample capacity.</li>
+              <li><strong>Hexacopters:</strong> a strong option that can survive one rotor failure, but not as redundant.</li>
+              <li><strong>Standard octocopter:</strong> very stable, but wide, heavy and power-hungry, so hard to land precisely.</li>
+              <li><strong>Coaxial octocopter:</strong> the highest rotor redundancy in a compact footprint. The cost is extra weight and complex wiring.</li>
             </ul>
+            <div class="card-subheading">Power source</div>
+            <p>RTGs alone would need an impractical 33 MMRTGs (about 1,485 kg), so we chose a hybrid. Generation 3 LSE134 Li-ion cells supply the high-power bursts, and an MMRTG, the type used on Cassini and planned for Dragonfly, supplies steady baseline power and recharges the battery.</p>
+            <div class="card-subheading">Research and support beyond the rotorcraft</div>
+            <p>I also researched, and assisted teammates with, four other parts of the mission: hazard detection, the entry sequence, the trajectory, and the surface analysis and site selection.</p>
             <div class="card-subheading">As Team Leader</div>
             <p>Leading a team of 10 meant many things, and a few examples show what it looked like day to day. I was the bridge between our aerospace mentor and the students, passing guidance to the team and reporting our progress back. To keep the project on track, I made a Gantt chart that listed every single activity and updated it every day, which gave all of us a clear picture of what was done, what was in progress and what came next, and I used it to report to the mentor. I also looked after the team itself. When one teammate couldn't attend some meetings and began falling behind, I spoke to her personally, understood her problem, helped her catch up on what she had missed and helped her regain her interest in the project.</p>
 
             <h4>What Else We Did:</h4>
-            <div class="card-subheading">Site selection</div>
-            <ul>
-              <li>Studied Titan's thick nitrogen atmosphere, its 94 K surface and its tholin-rich organic deposits.</li>
-              <li>Rejected the labyrinth terrain as unsafe: deeply cut valleys, plateaus about 500 m above the valley floors, and soft sediment that could be sticky or slippery.</li>
-              <li>Profiled six craters (Hano, Ksa, Forseti, Sinlap, Afekan, Soi) on rim slope, floor roughness, dunes and organic fill.</li>
-              <li>Chose Sinlap: young and well preserved, water ice mixed with organics in its bright ejecta, and a flat, gentle floor.</li>
-            </ul>
-            <div class="card-subheading">Route to Titan</div>
-            <ul>
-              <li>Compared a Hohmann transfer and a bi-elliptic transfer, and chose gravity assists as the main method.</li>
-              <li>Planned flybys of Mars, Venus and/or Earth, then used Saturn's gravity as a brake so an engine burn lets Titan capture the spacecraft.</li>
-              <li>Trade-off: it saves a lot of fuel, but takes longer and needs very precise timing.</li>
-            </ul>
-            <div class="card-subheading">Entry, descent and landing</div>
-            <ul>
-              <li>Adapted the Dragonfly mission's sequence: entry at 1,270 km, 7.33 km/s and &minus;47.8&deg;, with peak heating of about 280 W/cm&sup2; and peak deceleration of about 10 g.</li>
-              <li>Parachutes: an 8.25 m drogue near 142 km at Mach 1.5, about 108 minutes of descent, then a 16.7 m main parachute at about 4.8 km.</li>
-              <li>Heatshield separates at about 3.6 km. The octocopter then de-spins with its rotors and releases at about 1,000 m to fly on powered flight to a landing site.</li>
-              <li>Our addition: independent backup parachutes in case of propulsion or aerodynamic failure.</li>
-            </ul>
-            <div class="card-subheading">Granular jamming landing pads (a new application)</div>
-            <ul>
-              <li>Each pad is a flexible membrane filled with granular material such as polymer pellets or ice beads, connected to a vacuum pump.</li>
-              <li>Soft when unjammed, so it moulds to rocks, slopes or mud on landing. A vacuum then locks the grains rigid to hold the craft against Titan's winds.</li>
-              <li>Reusable: unjam at liftoff, jam again at each new site.</li>
-              <li>Risks (cryogenic brittleness, vacuum reliability, power per cycle, limited data) are addressed with cryo-rated materials, sealed and filtered pumps, efficient cycles and simulation.</li>
-            </ul>
-            <div class="card-subheading">Power</div>
-            <ul>
-              <li>A hybrid of a lithium-ion battery and a multi-mission RTG that recharges the battery between flights.</li>
-              <li>Coaxial octocopter estimate: 444 W per motor and 3,552 W total at maximum, with about 2,131 W for cruising.</li>
-              <li>A full charge takes about 33 hours, and a 30-minute, 40 km flight needs about 10 hours of charging.</li>
-            </ul>
-            <div class="card-subheading">Cryogenic sample storage</div>
-            <ul>
-              <li>Titanium and aerogel insulation, with stainless-steel canisters pressurised with argon and a relief valve.</li>
-              <li>Viscoelastic dampers and honeycomb shock absorbers protect the samples from vibration.</li>
-              <li>Liquid nitrogen (boiling point &minus;195.8 &deg;C) is the cryofluid: chemically inert and easier to handle than helium or hydrogen.</li>
-            </ul>
-            <div class="card-subheading">Choosing the sample collectors</div>
-            <ul>
-              <li>Evaluated and dropped five methods: laser-assisted ablation (too heavy and power-hungry), PlanetVac gas blast (no suitable gas or surface data), pneumatic harpoon (pressure control and targeting), Magnetubes (spring tuning, heavy magnet) and an adhesive belt (cross-contamination).</li>
-              <li>Chose two novel methods instead: a primary collector for solid samples and a secondary one for fine dust.</li>
-            </ul>
-            <div class="card-subheading">VineBot (primary collector)</div>
-            <ul>
-              <li>Grows by eversion, so the body never slides on the ground and disturbs the site far less. The body is PTFE and ePTFE with a Vectran layer, which stay flexible in the cold.</li>
-              <li>A steering-reeling mechanism at the tip allows turns of up to 120&deg; and retracts without buckling.</li>
-              <li>Compressed methane from Titan's own atmosphere drives growth, steering and air fluidization, so less gas has to be carried from Earth.</li>
-              <li>A rotating carbide-tooth cutter head grinds regolith and ice, and suction pulls the material through a corrugated stainless-steel tube into the cryogenic canisters.</li>
-            </ul>
-            <div class="card-subheading">Electrostatic dust collector (secondary collector)</div>
-            <ul>
-              <li>Charged electrodes create a field that draws naturally charged dust onto oppositely charged plates, with no moving parts to contaminate the sample.</li>
-              <li>When the charge is cut, the dust is released into storage.</li>
-              <li>Risks: the field could be distorted by Titan's atmosphere, low gravity and cold, and methane or ethane could condense on the electrodes. We address these with simulation and insulation, with the VineBot as the fallback.</li>
-            </ul>
-            <div class="card-subheading">Design</div>
-            <ul>
-              <li>Drew several concept sketches (some inspired by films and games) and picked a final design with openings for the VineBot and dust collector and a head for navigation, cameras and sensors.</li>
-              <li>Built a 3D model of it in Kerbal Space Program.</li>
-            </ul>
+            <p class="tech-hint">Tap a heading to open the details.</p>
+            <details class="tech-acc">
+              <summary><span class="ta-title">Site selection</span><span class="ta-key">Sinlap chosen over five other craters and the labyrinth terrain</span></summary>
+              <ul>
+                <li>Studied Titan's thick nitrogen atmosphere, its 94 K surface and its tholin-rich organic deposits.</li>
+                <li>Rejected the labyrinth terrain as unsafe: slopes of 40&ndash;50&deg; or more, cliffs over 500 m, canyon walls 240&ndash;570 m tall, soft sediment that could be sticky or slippery, and possible liquid on valley floors.</li>
+              </ul>
+              <table class="card-cost-table card-left-table">
+                <thead><tr><th>Crater</th><th>Verdict</th></tr></thead>
+                <tbody>
+                  <tr><td>Hano</td><td>Medium-high science, but an uneven floor and less spectral contrast</td></tr>
+                  <tr><td>Ksa</td><td>Old and infilled, with dune intrusion and weak ice signal</td></tr>
+                  <tr><td>Forseti</td><td>Easiest flight and fewest slope hazards, but low science return</td></tr>
+                  <tr class="row-best"><td>Sinlap (chosen)</td><td>About 80 km wide, young and well preserved, flat floor, rim about 16&deg;, bright ice-and-organics ejecta for clear targets. Main hazard is mobile dunes on the western rim</td></tr>
+                  <tr><td>Afekan</td><td>Large, but old and heavily infilled</td></tr>
+                  <tr><td>Soi</td><td>Shallow and degraded, mostly dark sediment, with little exposed ice</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">Route to Titan</span><span class="ta-key">Gravity assists, with Saturn as the brake</span></summary>
+              <ul>
+                <li>Compared a Hohmann transfer and a bi-elliptic transfer, and chose gravity assists as the main method.</li>
+                <li>Planned flybys of Mars, Venus and/or Earth, then used Saturn's gravity as a brake so an engine burn lets Titan capture the spacecraft.</li>
+                <li>Trade-off: it saves a lot of fuel, but takes longer and needs very precise timing.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">Entry, descent and landing</span><span class="ta-key">Adapted from Dragonfly, plus our own backup parachutes</span></summary>
+              <ul>
+                <li>Entry interface at 1,270 km, 7.33 km/s and &minus;47.8&deg;, with peak heating of about 280 W/cm&sup2; and peak deceleration of about 10 g.</li>
+                <li>An 8.25 m drogue parachute opens near 142 km at Mach 1.5, followed by about 108 minutes of descent. A 16.7 m main parachute opens at about 4.8 km.</li>
+                <li>The heatshield separates at about 3.6 km. The octocopter then uses its rotors to cancel the spin, because the optical navigation system needs a low spin rate to see the landing site.</li>
+                <li>It releases at about 1,000 m and 2.9 m/s, then flies on powered flight to a landing site.</li>
+                <li>Our addition: independent backup parachutes in case of propulsion or aerodynamic failure.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">Granular jamming landing pads</span><span class="ta-key">Soft to land, rigid to hold (new for Titan)</span></summary>
+              <ul>
+                <li>Each pad is a flexible membrane filled with granular material such as polymer pellets or ice beads, connected to a vacuum pump.</li>
+                <li>Soft when unjammed, so it moulds to rocks, slopes or mud on landing. A vacuum then locks the grains rigid to hold the craft against Titan's winds.</li>
+                <li>Reusable: unjam at liftoff, jam again at each new site.</li>
+                <li>Risks (cryogenic brittleness, vacuum reliability, power per cycle, limited data) are addressed with cryo-rated materials, sealed and filtered pumps, efficient cycles and simulation.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">Power</span><span class="ta-key">Li-ion for the bursts, an RTG for the baseline</span></summary>
+              <ul>
+                <li>A hybrid of a lithium-ion battery and a multi-mission RTG that recharges the battery between flights.</li>
+                <li>Coaxial octocopter estimate: 444 W per motor and 3,552 W total at maximum, with about 2,131 W for cruising.</li>
+                <li>A full charge takes about 33 hours, and a 30-minute, 40 km flight needs about 10 hours of charging.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">Cryogenic sample storage</span><span class="ta-key">Liquid nitrogen cooling and argon at 1.5 bar</span></summary>
+              <ul>
+                <li>Titanium and aerogel insulation, with stainless-steel canisters and a relief valve.</li>
+                <li>The canisters are pressurised with argon at 1.5 bar, matching Titan's surface pressure, and the gas is continuously filtered through a getter to remove contaminants.</li>
+                <li>Liquid nitrogen (boiling point &minus;195.8 &deg;C) is the cryofluid: chemically inert and easier to handle than helium or hydrogen.</li>
+                <li>Viscoelastic dampers and honeycomb shock absorbers protect the samples from vibration.</li>
+                <li>The store sits as far as possible from the RTG, whose waste heat is used to keep the vessel's temperature stable. Freeze-thaw cycles are avoided so the samples are not altered.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">Navigation and hazard avoidance</span><span class="ta-key">Dual flight computers, LiDAR and cameras</span></summary>
+              <ul>
+                <li>Guidance avionics: dual RAD750 computers, inertial measurement units and navigation sensors (15 kg).</li>
+                <li>Hazard detection: a LiDAR scanner and navigation and hazard cameras on a gimbal with dust covers, to spot rough terrain and high peaks while flying (15 kg).</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">Choosing the sample collectors</span><span class="ta-key">Five methods dropped, two kept</span></summary>
+              <ul>
+                <li>Evaluated and dropped five methods: laser-assisted ablation (too heavy and power-hungry), PlanetVac gas blast (no suitable gas or surface data), pneumatic harpoon (pressure control and targeting), Magnetubes (spring tuning, heavy magnet) and an adhesive belt (cross-contamination).</li>
+                <li>Chose two methods that are new for Titan instead: a primary collector for solid samples and a secondary one for fine dust.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">VineBot (primary collector)</span><span class="ta-key">Grows from its tip, steers with a mechanism at the tip</span></summary>
+              <ul>
+                <li>Grows by eversion, so the body never slides on the ground and disturbs the site far less. The body is PTFE and ePTFE with a Vectran layer, which stay flexible in the cold.</li>
+                <li>A steering-reeling mechanism at the tip allows turns of up to 120&deg; and retracts without buckling. It reels out new material, locks the reel, and uses higher pressure to pull itself to the tip, then bends again.</li>
+                <li>Compressed methane from Titan's own atmosphere drives growth, steering and air fluidization, so less gas has to be carried from Earth.</li>
+                <li>A rotating carbide-tooth cutter head grinds regolith and ice, and suction pulls the material through a corrugated stainless-steel tube into the cryogenic canisters.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">Electrostatic dust collector (secondary collector)</span><span class="ta-key">No moving parts, with the VineBot as the fallback</span></summary>
+              <ul>
+                <li>Charged electrodes create a field that draws naturally charged dust onto oppositely charged plates, with no moving parts to contaminate the sample.</li>
+                <li>When the charge is cut, the dust is released into storage.</li>
+                <li>Risks: the field could be distorted by Titan's atmosphere, low gravity and cold, and methane or ethane could condense on the electrodes. We address these with simulation and insulation, with the VineBot as the fallback.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">Design</span><span class="ta-key">From concept sketches to a 3D model in Kerbal Space Program</span></summary>
+              <ul>
+                <li>Drew several concept sketches (some inspired by films and games) and picked a final design with openings for the VineBot and dust collector and a head for navigation, cameras and sensors.</li>
+                <li>Built a 3D model of it in Kerbal Space Program.</li>
+              </ul>
+            </details>
             <!-- SHANI: sketches and 3D model images to be added later (assets/shani-sketch-front.jpg, shani-sketch-back.jpg, shani-ksp-3d.jpg) -->
 
             <h4>Challenges &amp; Technical Solutions:</h4>
@@ -484,7 +573,7 @@
             </ol>
 
             <h4>Output:</h4>
-            <p>A complete concept design: site choice, route, entry and descent, landing, rotorcraft, sample collection and storage, with mass, thrust and power estimates behind it. What's new is the combination of three Titan-specific systems on one aircraft: the soft VineBot, the electrostatic dust collector and the reusable jamming pads, a new application of that technique to planetary landing.</p>
+            <p>A complete concept design: site choice, route, entry and descent, landing, rotorcraft, sample collection and storage, with mass, thrust and power estimates behind it. What's new is the combination of three Titan-specific systems on one aircraft: the soft VineBot, the electrostatic dust collector and the reusable jamming pads, a use of that technique that is new for Titan.</p>
             <p>I took complete ownership of the presentation and made it myself in Canva. We then presented the project to a scientist, Hugo Garny.</p>
             <p>It is a design study and was not built or tested. Next steps are simulations in Titan-like conditions and testing the pads, dust collector and VineBot in cryogenic, low-gravity setups.</p>
             <!-- SHANI: space for photos / video (Output) -->
