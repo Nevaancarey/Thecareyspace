@@ -579,11 +579,28 @@
             </ol>
             </div>
 
+            <div class="card-float-block">
+            <div class="deck-side" id="shani-deck" data-embed="slide.html">
+              <div class="deck-box">
+                <div class="deck-bar">
+                  <div class="deck-title">Final presentation<span>S.H.A.N.I. &middot; Canva</span></div>
+                  <div class="deck-controls">
+                    <button type="button" class="deck-btn" data-act="pop" aria-label="Detach the presentation" title="Detach / dock">&#x29C9;</button>
+                    <button type="button" class="deck-btn" data-act="full" aria-label="Full screen" title="Full screen">&#x26F6;</button>
+                    <a class="deck-btn deck-open" href="#" target="_blank" rel="noopener" aria-label="Open in a new tab" title="Open in a new tab">&#x2197;</a>
+                  </div>
+                </div>
+                <div class="deck-frame"><iframe title="S.H.A.N.I. final presentation" loading="lazy" allowfullscreen allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                <div class="deck-foot">Opens on slide 1. Use the arrows inside the frame to move through the slides.</div>
+              </div>
+              <div class="deck-ph">Presentation detached. <button type="button" class="deck-dock">Dock it here</button></div>
+            </div>
             <h4>Output:</h4>
             <p>A complete concept design: site choice, route, entry and descent, landing, rotorcraft, sample collection and storage, with mass, thrust and power estimates behind it. What's new is the combination of three Titan-specific systems on one aircraft: the soft VineBot, the electrostatic dust collector and the reusable jamming pads, a use of that technique that is new for Titan.</p>
             <p>I took complete ownership of the presentation and made it myself in Canva. We then presented the project to a scientist, Hugo Garny.</p>
             <p>It is a design study and was not built or tested. Next steps are simulations in Titan-like conditions and testing the pads, dust collector and VineBot in cryogenic, low-gravity setups.</p>
             <!-- SHANI: space for photos / video (Output) -->
+            </div>
 
             <h4>What I Learned:</h4>
             <p>S.H.A.N.I. moved my childhood curiosity about space from interest to practice. I learned how real research is done, including finding sources, citing them properly and working ethically, and I used the same methods in my Cambridge IPQ. I also learned to lead a team of 10 across three sub-teams and to turn a mission idea into a formal technical report and presentation. Working on a real problem made me want to keep doing research in a real environment.</p>
@@ -641,7 +658,7 @@
             </table>
 
             <h4>Problems I Solved:</h4>
-            <p>Ten of the hardest problems, ranked by how badly they affected the product and how big the fix was. Tap one to open it.</p>
+            <p>Nine of the hardest problems, ranked by how badly they affected the product and how big the fix was. Tap one to open it.</p>
             <details class="tech-acc">
               <summary><span class="ta-title">1. Crash loop with almost no memory left</span><span class="ta-key">The device could not run with every feature on</span></summary>
               <ul>
@@ -706,16 +723,8 @@
                 <li><strong>Fix:</strong> I advertised the app&rsquo;s UUID and moved the device name into the scan response. I also polled the connection state instead of using callbacks, which changed between library versions.</li>
               </ul>
             </details>
-            <details class="tech-acc">
-              <summary><span class="ta-title">9. Repeating &ldquo;hills&rdquo; in the EEG</span><span class="ta-key">Not heartbeat, breathing or the cloud upload</span></summary>
-              <ul>
-                <li><strong>Problem:</strong> The EEG showed a group of three hills every 2&ndash;3 seconds.</li>
-                <li><strong>Cause:</strong> I ruled out the heartbeat, breathing and ThingSpeak. The pattern matched the status LED&rsquo;s &ldquo;three flashes every two seconds&rdquo; code, which signals an SD failure and drew current from the shared 3.3 V supply.</li>
-                <li><strong>Fix:</strong> Fixing the SD fault removed the pattern, and a capacitor on the sensors&rsquo; supply helps further.</li>
-              </ul>
-            </details>
-            <details class="tech-acc">
-              <summary><span class="ta-title">10. SD failed again with plenty of memory free</span><span class="ta-key">It looked like a repeat, but wasn&rsquo;t RAM</span></summary>
+                        <details class="tech-acc">
+              <summary><span class="ta-title">9. SD failed again with plenty of memory free</span><span class="ta-key">It looked like a repeat, but wasn&rsquo;t RAM</span></summary>
               <ul>
                 <li><strong>Problem:</strong> After the Bluetooth change, the SD card failed again.</li>
                 <li><strong>Cause:</strong> A new debug line showed 168 KB of free heap, so memory was not the cause. The card itself was stuck, and pressing reset does not reset it.</li>
@@ -1546,6 +1555,46 @@ var LightboxGallery = (function(){
 </div>
 
 <script src="assets/cursor.js"></script>
+
+<script>
+(function(){
+  var host=document.getElementById('shani-deck'); if(!host) return;
+  var raw=(host.getAttribute('data-embed')||'').trim(); if(!raw) return;
+  var box=host.querySelector('.deck-box'), bar=host.querySelector('.deck-bar'), fr=host.querySelector('iframe');
+  var src=/[?&]embed\b/.test(raw)?raw:raw+(raw.indexOf('?')>-1?'&':'?')+'embed';
+  host.querySelector('.deck-open').href=raw.replace(/[?&]embed\b/,'');
+  var loaded=false;
+  function load(){ if(loaded) return; loaded=true; fr.src=src; }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ load(); io.disconnect(); } },{rootMargin:'200px'});
+    io.observe(host);
+  } else load();
+  var ph=host.querySelector('.deck-ph');
+  function setDetached(on){
+    if(on){ ph.style.height=box.offsetHeight+'px'; host.classList.add('deck-detached'); box.style.left=''; box.style.top=''; box.style.right='18px'; box.style.bottom='18px'; }
+    else { host.classList.remove('deck-detached'); box.removeAttribute('style'); }
+  }
+  host.querySelector('[data-act="pop"]').addEventListener('click',function(){ setDetached(!host.classList.contains('deck-detached')); });
+  host.querySelector('.deck-dock').addEventListener('click',function(){ setDetached(false); });
+  function setFull(on){ box.classList.toggle('deck-fullscreen',on); document.body.classList.toggle('doc-lock',on); }
+  host.querySelector('[data-act="full"]').addEventListener('click',function(){ setFull(!box.classList.contains('deck-fullscreen')); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && box.classList.contains('deck-fullscreen')) setFull(false); });
+  var drag=null;
+  bar.addEventListener('pointerdown',function(e){
+    if(!host.classList.contains('deck-detached')||box.classList.contains('deck-fullscreen')||e.target.closest('.deck-btn')) return;
+    var r=box.getBoundingClientRect(); drag={dx:e.clientX-r.left,dy:e.clientY-r.top};
+    box.style.left=r.left+'px'; box.style.top=r.top+'px'; box.style.right='auto'; box.style.bottom='auto';
+    fr.style.pointerEvents='none'; bar.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  bar.addEventListener('pointermove',function(e){
+    if(!drag) return;
+    var x=Math.max(0,Math.min(window.innerWidth-80,e.clientX-drag.dx)), y=Math.max(0,Math.min(window.innerHeight-40,e.clientY-drag.dy));
+    box.style.left=x+'px'; box.style.top=y+'px';
+  });
+  function end(){ drag=null; fr.style.pointerEvents=''; }
+  bar.addEventListener('pointerup',end); bar.addEventListener('pointercancel',end);
+})();
+</script>
 
 <script type="module">
 (function(){
