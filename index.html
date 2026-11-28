@@ -599,6 +599,14 @@
 
             <h4>What Is This Project?</h4>
             <p>The team is developing a wearable EEG/EOG system to detect driver fatigue. It reads brain and eye signals through six electrodes and streams the data to an app via Bluetooth and the ThingSpeak IoT platform. The aim is to catch the signs of fatigue before they become dangerous on the road.</p>
+            <div class="tech-stats">
+              <div class="tech-stat"><strong>6</strong><span>electrodes reading brain and eye signals</span></div>
+              <div class="tech-stat"><strong>250 Hz</strong><span>sampling on each of the two channels</span></div>
+              <div class="tech-stat"><strong>1,956 B</strong><span>of memory left when the firmware crashed</span></div>
+              <div class="tech-stat"><strong>8.8 KB</strong><span>of free memory when the SD card failed</span></div>
+              <div class="tech-stat"><strong>38 KB+</strong><span>of memory freed in five firmware edits</span></div>
+              <div class="tech-stat"><strong>~4 h</strong><span>a day, alongside my A Levels</span></div>
+            </div>
 
             <h4>Starting From Zero:</h4>
             <p>I joined with no background in biosignals, and no training was given. I was handed the problem and the output needed, and learned the rest myself. I learned how EEG captures voltage changes from groups of firing neurons, and why each BioAmp EXG sensor needs three electrodes, including a reference. Every other intern on the team is a final-year university student, and I asked the senior engineers for help when I needed it, for example on where to place the electrodes for reliable readings.</p>
@@ -607,7 +615,7 @@
             <ul>
               <li><strong>Cloud connectivity.</strong> I integrated ThingSpeak into the ESP32 firmware using its API, so the data can be collected and monitored remotely.</li>
               <li><strong>Hardware and design.</strong> As the only person on this product, I am responsible for the device itself. I changed the electrode placement from the earlier prototype so the EEG readings stay independent of eye movement, and made the wearable adjustable so it fits different users.</li>
-              <li><strong>Firmware debugging.</strong> I diagnosed and fixed a series of memory failures that appeared when Wi-Fi, Bluetooth, SD-card logging and ThingSpeak ran together (see below).</li>
+              <li><strong>Firmware debugging.</strong> I diagnosed and fixed a long series of memory, signal and connectivity failures (ranked below).</li>
               <li><strong>Hardware replacement.</strong> When a faulty ESP32 had to be replaced, I installed the CP2102 USB-to-serial driver and changed the partition scheme so the full firmware fit in flash.</li>
               <li><strong>Helping others.</strong> Other interns on the team now ask me for help with their work as well.</li>
             </ul>
@@ -620,20 +628,95 @@
               <tbody>
                 <tr><td>Microcontroller</td><td>ESP32 firmware (Wi-Fi, Bluetooth, SD card, flash partitions)</td></tr>
                 <tr><td>Biosignals</td><td>EEG and EOG acquisition, BioAmp EXG sensors, six-electrode placement</td></tr>
-                <tr><td>Connectivity</td><td>Bluetooth to a phone app; ThingSpeak IoT cloud through its API</td></tr>
+                <tr><td>Sampling</td><td>250 Hz per channel from a hardware timer, 16-byte samples, a 3-second queue</td></tr>
+                <tr><td>Connectivity</td><td>NimBLE Bluetooth to a phone app; ThingSpeak IoT cloud through its API</td></tr>
+                <tr><td>Logging</td><td>Date-stamped CSV files on an SD card</td></tr>
                 <tr><td>Debugging</td><td>Standalone hardware tests, boot logs, heap and memory analysis</td></tr>
               </tbody>
             </table>
 
-            <h4>Challenge &amp; How I Handled It:</h4>
-            <ol>
-              <li><strong>An SD card that worked alone but failed inside the product code</strong>
-                <ul>
-                  <li>Challenge: the SD card mounted fine in a test sketch but failed in the main firmware.</li>
-                  <li>Diagnosis: a standalone test passing all 16 checks ruled out the hardware. The boot logs then showed only 8.8 KB of free RAM, because Wi-Fi, Bluetooth and the sample queue had left too little memory for the card to mount.</li>
-                  <li>Solution: I freed over 38 KB in five targeted firmware edits. I shortened the sample queue, released unused Classic Bluetooth memory before starting BLE, limited the SD library to one open file, and initialised the SD card before Bluetooth, keeping a 1 MHz retry as a fallback.</li>
-                </ul></li>
-            </ol>
+            <h4>Problems I Solved:</h4>
+            <p>Ten of the hardest problems, ranked by how badly they affected the product and how big the fix was. Tap one to open it.</p>
+            <details class="tech-acc">
+              <summary><span class="ta-title">1. Crash loop with almost no memory left</span><span class="ta-key">The device could not run with every feature on</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> With Wi-Fi, Bluetooth, SD logging and ThingSpeak all running, the board crashed in a loop with a &ldquo;Guru Meditation&rdquo; error and only 1,956 bytes of free heap.</li>
+                <li><strong>Cause:</strong> A task on the Wi-Fi and Bluetooth core wrote through a null pointer after a memory request failed. Turning ThingSpeak off made it boot cleanly, which proved RAM was the cause.</li>
+                <li><strong>Fix:</strong> I replaced the Bluedroid Bluetooth library with NimBLE, which uses about half the RAM, changed how connections are detected, and added a live heap reading to the status line. The device then ran with Wi-Fi, ThingSpeak and Bluetooth all on, with no crash.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">2. SD card worked alone but failed in the product</span><span class="ta-key">Only 8.8 KB of memory was free; over 38 KB freed</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> The SD card mounted fine in a test sketch but failed inside the main firmware.</li>
+                <li><strong>Cause:</strong> A standalone test passing all 16 checks ruled out the hardware. The boot logs showed only 8.8 KB of free heap, with the largest free block just 6.6 KB, because Wi-Fi, Bluetooth and the sample queue had left too little memory.</li>
+                <li><strong>Fix:</strong> Five targeted edits freed over 38 KB: a shorter sample queue, releasing unused Classic Bluetooth memory before starting BLE, limiting the SD library to one open file, starting the SD card before Bluetooth, and keeping a 1 MHz retry as a fallback.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">3. Eye movement contaminating the brain signal</span><span class="ta-key">The earlier prototype&rsquo;s EEG could not be trusted</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> In the earlier prototype, eye movements leaked into the EEG channel, so the brain data could not be trusted.</li>
+                <li><strong>Cause:</strong> Electrodes near the eyes pick up blinks. Positions close together cancel each other out, and hair stops electrodes sticking to the scalp.</li>
+                <li><strong>Fix:</strong> I redesigned the electrode placement so the EEG and EOG stay independent, using hair-free positions and a shared reference, and replaced the fixed wearable with an adjustable one that fits different users.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">4. EEG and EOG traces identical</span><span class="ta-key">Every recording looked the same on both channels</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> Both channels showed exactly the same signal, sample for sample.</li>
+                <li><strong>Cause:</strong> It was a hardware fault, not a code bug. A floating input pin picks up whatever the previously read pin was carrying.</li>
+                <li><strong>Fix:</strong> I discarded the first reading after switching pins, waited about 20 &micro;s and averaged four readings, and added a start-up wiring check that warns when a pin is stuck at 0 or 4095.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">5. Not enough RAM for the sample queue</span><span class="ta-key">A 20 KB buffer could not find one block of memory</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> The firmware stopped with &ldquo;not enough RAM for sample queue&rdquo;.</li>
+                <li><strong>Cause:</strong> The queue (1,250 samples of 16 bytes) needs one continuous 20 KB block, and Wi-Fi and Bluetooth had already fragmented the heap.</li>
+                <li><strong>Fix:</strong> I created the queue first, before anything else starts, and guarded against creating it twice. Later I cut it to 750 samples (a 3-second buffer) to free about 8 KB.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">6. Keeping a steady 250 Hz while the radios compete</span><span class="ta-key">Sampling can never be blocked</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> Each channel has to be sampled exactly every 4 ms while Wi-Fi, Bluetooth, SD writes and uploads all compete for the processor.</li>
+                <li><strong>Cause:</strong> Any slow task, such as a bad network or an SD write, could delay a reading and distort the data.</li>
+                <li><strong>Fix:</strong> A hardware timer fires every 4 ms and only wakes a high-priority task on core 1, away from the radio stacks on core 0. The task counts wake-ups, so a late start still handles every tick. If the queue is full, the sample is counted as dropped instead of stalling the clock.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">7. ThingSpeak&rsquo;s upload limit</span><span class="ta-key">Cloud uploads must never block recording</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> ThingSpeak&rsquo;s free plan accepts one update about every 15 seconds, and a slow or lost network could freeze the firmware.</li>
+                <li><strong>Cause:</strong> Uploads over Wi-Fi can take unpredictable time.</li>
+                <li><strong>Fix:</strong> I gave ThingSpeak its own task on core 0 that sends every 16 seconds, with a 4-second timeout. Recording to the SD card carries on even with no Wi-Fi.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">8. Phone app could not find the device</span><span class="ta-key">A 31-byte advertising limit</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> The phone app could not discover the device over Bluetooth.</li>
+                <li><strong>Cause:</strong> The app looks for its own service UUID. That UUID plus the flags uses 21 of the 31 bytes allowed in a Bluetooth advertisement, leaving no room for the device name.</li>
+                <li><strong>Fix:</strong> I advertised the app&rsquo;s UUID and moved the device name into the scan response. I also polled the connection state instead of using callbacks, which changed between library versions.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">9. Repeating &ldquo;hills&rdquo; in the EEG</span><span class="ta-key">Not heartbeat, breathing or the cloud upload</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> The EEG showed a group of three hills every 2&ndash;3 seconds.</li>
+                <li><strong>Cause:</strong> I ruled out the heartbeat, breathing and ThingSpeak. The pattern matched the status LED&rsquo;s &ldquo;three flashes every two seconds&rdquo; code, which signals an SD failure and drew current from the shared 3.3 V supply.</li>
+                <li><strong>Fix:</strong> Fixing the SD fault removed the pattern, and a capacitor on the sensors&rsquo; supply helps further.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">10. SD failed again with plenty of memory free</span><span class="ta-key">It looked like a repeat, but wasn&rsquo;t RAM</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> After the Bluetooth change, the SD card failed again.</li>
+                <li><strong>Cause:</strong> A new debug line showed 168 KB of free heap, so memory was not the cause. The card itself was stuck, and pressing reset does not reset it.</li>
+                <li><strong>Fix:</strong> I split the code into mounting the card (done first, before Wi-Fi) and creating the file (done after the clock syncs, so the file can carry the time). A full USB power-cycle of about 5 seconds clears a stuck card, and I reworded a retry message that wrongly said it was retrying slower.</li>
+              </ul>
+            </details>
 
             <h4>Output:</h4>
             <p>A working prototype of the fatigue detection system, with stable firmware running Wi-Fi, Bluetooth, SD logging and ThingSpeak together on the ESP32 and a redesigned adjustable wearable. It is going to be the base of the confidential product being developed.</p>
