@@ -289,24 +289,69 @@
             <p>Solar integration shortened the flight. Carrying the array cost about 34 times more power than it produced, so it recovered only around 2 s of the 63 s lost. Two of the ten days were removed from the analysis: a loose connection forced a landing on one, and a passing cloud cut the solar output on another.</p>
             <p>To break even, the array would need to produce about 0.22 W for every gram it adds. Mine produced about 0.006 W per gram. Even at 25% efficiency and full sunlight, the same area could only give about 7.35 W, so a result like this cannot be rescued on a standard F450 frame.</p>
 
+            <div class="card-float-block">
+            <div class="doc-side">
+            <div class="doc-viewer" data-pdf="assets/cipq-report-excerpt.pdf">
+              <div class="doc-bar">
+                <div class="doc-title">Research report (excerpt)<span>CIPQ &middot; excerpt</span></div>
+                <div class="doc-controls">
+                  <button type="button" class="doc-btn" data-act="out" aria-label="Zoom out">&minus;</button>
+                  <button type="button" class="doc-btn" data-act="in" aria-label="Zoom in">+</button>
+                  <span class="doc-count">Page <b class="doc-cur">1</b> of <b class="doc-total">9</b></span>
+                  <button type="button" class="doc-btn doc-full-btn" data-act="full" aria-label="Full screen">&#x26F6;</button>
+                </div>
+              </div>
+              <div class="doc-scroll"><div class="doc-pages"><p class="doc-loading">Loading the report&hellip;</p></div></div>
+              <div class="doc-foot">Title page &middot; Introduction &middot; Technical details &middot; Results &middot; Data analysis &middot; Conclusion. <a href="assets/cipq-report-excerpt.pdf" target="_blank" rel="noopener">Open as PDF</a></div>
+            </div>
+            </div>
             <h4>Challenges &amp; How I Handled Them:</h4>
             <ol>
-              <li><strong>Connecting the array to the battery</strong>
+              <li><strong>Flying the same drone with and without the array</strong>
                 <ul>
-                  <li>Challenge: my first plan was to charge the battery from the array in flight, but a LiPo needs constant-current, constant-voltage balanced charging and my buck converter cannot do that. A parallel power path would have needed a new circuit and more cost and time than the project allowed.</li>
-                  <li>Solution: I mounted the array without connecting it, measured its output separately, and combined the two data sets by calculation. The mass penalty is still captured directly in the flights.</li>
-                </ul></li>
-              <li><strong>Fitting panels on an F450</strong>
+                  <li>Challenge: the test needed the identical drone flown both ways, so the array could not be a permanent modification.</li>
+                  <li>Solution: I built the array on a detachable foam-board frame that lowers around the flight controller, so one drone gave both the control and the mounted flights.</li>
+                </ul>
+              </li>
+              <li><strong>The INA219 sensor was not detected</strong>
                 <ul>
-                  <li>Challenge: the frame has very little usable area, and the array could not block the propellers' airflow.</li>
-                  <li>Solution: I mounted the array on a foam-board frame lowered around the flight controller, and moved from 10-inch to 8-inch propellers to make room for it.</li>
-                </ul></li>
-              <li><strong>Measuring the array's current</strong>
+                  <li>Challenge: the Arduino could not find the current sensor on its I&sup2;C connection.</li>
+                  <li>Solution: I checked the wiring step by step and traced the fault to a flat 9 V battery powering the circuit, not the wiring.</li>
+                </ul>
+              </li>
+              <li><strong>Logging the array's output</strong>
                 <ul>
-                  <li>Challenge: I had no way to log the panels' current output.</li>
-                  <li>Solution: I built an Arduino-based measurement circuit with an INA219 sensor that logged the data to a spreadsheet.</li>
-                </ul></li>
+                  <li>Challenge: my first sketches had code errors, and I wanted live readings saved straight to a spreadsheet.</li>
+                  <li>Solution: I fixed the code and wrote a Python script that displays live readings and appends them to an Excel file, run from the Command Prompt.</li>
+                </ul>
+              </li>
+              <li><strong>A smoking battery and ESC</strong>
+                <ul>
+                  <li>Challenge: after I changed a power-module calibration setting, a battery and an ESC smoked.</li>
+                  <li>Solution: I stopped, made everything safe, and tested the ESC and motor for shorts. Since that setting only scales readings in software, I narrowed the cause to a hardware fault.</li>
+                </ul>
+              </li>
+              <li><strong>Array voltage versus the converter</strong>
+                <ul>
+                  <li>Challenge: six 5 V panels in series give about 30 V, with 33&ndash;36 V open-circuit, and the LM2596 buck converter accepts at most 40 V.</li>
+                  <li>Solution: I kept the array inside that limit, added two 2,200 &micro;F capacitors to smooth the input, and regulated the output to 12.6 V.</li>
+                </ul>
+              </li>
+              <li><strong>Changing weather between flights</strong>
+                <ul>
+                  <li>Challenge: wind, temperature and sunlight change from day to day and could hide the effect I was measuring.</li>
+                  <li>Solution: I flew a control and a mounted flight on the same day, at the same site and in the same 11:00&ndash;13:00 window, and removed runs with average wind above 3 m/s or irradiance below 500 W/m&sup2;.</li>
+                </ul>
+              </li>
+              <li><strong>Choosing what to measure</strong>
+                <ul>
+                  <li>Challenge: battery voltage alone is a poor measure of endurance.</li>
+                  <li>Solution: I switched to hover time from a full 12.6 V charge to 11.1 V, which is direct and repeatable.</li>
+                </ul>
+              </li>
             </ol>
+
+            </div>
 
             <h4>Limitations &amp; Next Steps:</h4>
             <p>The study covers ten days at one site in one season, uses polycrystalline panels without an MPPT controller, and takes irradiance from an hourly dataset about 5 km away. The negative result holds even under best-case assumptions. Next steps would be high-efficiency monocrystalline cells, a larger array on a purpose-designed frame, and a verified parallel power circuit with proper charge control.</p>
@@ -328,25 +373,12 @@
             <p><strong>My role:</strong> Researched the design of the rotorcraft to land on Titan, and led an international team of 10 members</p>
 
             <div class="card-float-block">
-            <div class="doc-viewer" data-pdf="assets/shani-report-excerpt.pdf">
-              <div class="doc-bar">
-                <div class="doc-title">Technical report (excerpt)<span>S.H.A.N.I. &middot; 14 of 66 pages</span></div>
-                <div class="doc-controls">
-                  <button type="button" class="doc-btn" data-act="out" aria-label="Zoom out">&minus;</button>
-                  <button type="button" class="doc-btn" data-act="in" aria-label="Zoom in">+</button>
-                  <span class="doc-count">Page <b class="doc-cur">1</b> of <b class="doc-total">14</b></span>
-                  <button type="button" class="doc-btn doc-full-btn" data-act="full" aria-label="Full screen">&#x26F6;</button>
-                </div>
-              </div>
-              <div class="doc-scroll"><div class="doc-pages"><p class="doc-loading">Loading the report&hellip;</p></div></div>
-              <div class="doc-foot">Abstract &middot; Table of contents &middot; Introduction &middot; Granular jamming landing pads &middot; Mass approximation &middot; Cryogenic storage &middot; Design sketches and 3D model. <a href="assets/shani-report-excerpt.pdf" target="_blank" rel="noopener">Open as PDF</a></div>
-            </div>
             <h4>Why This Project:</h4>
             <p>My curiosity about space and astronomy goes back to my childhood. I attended a Pehli Udaan camp, where I was first introduced to aerodynamic concepts. That interest stayed with me, and S.H.A.N.I. is where it came together, as I applied those ideas to a real design problem. It also taught me how research is actually done, including methods and ethics, which I later used in my Cambridge IPQ project. Doing that made me want to work on a problem in a real environment.</p>
 
             <h4>Background:</h4>
             <p>Titan, Saturn's largest moon, has a thick nitrogen atmosphere, stable liquid bodies on its surface and rich organic chemistry. That makes it one of the most Earth-like, potentially prebiotic places in the outer solar system. It is also very hard to work in: surface temperature is about 94 K (&minus;179 &deg;C), gravity is about 1.352 m/s&sup2; (roughly one-seventh of Earth's), sunlight is weak and the air is hazy.</p>
-            <p>We compared several Titan craters and its labyrinth terrain, and chose <strong>Sinlap crater</strong>. It is young and well preserved, with a mostly flat floor and a manageable rim of about 16&deg;. Its bright ejecta is water ice mixed with tholin-like organics, which gives clear sampling targets. The labyrinth terrain, by contrast, is eroded and cut by deep fractures, which makes it dangerous to land in.</p>
+            <p>We compared several Titan craters and its labyrinth terrain, and chose <strong>Sinlap crater</strong>. It is young and well preserved, with a mostly flat floor, a rim of about 16&deg; and a floor and interior slopes of only 2&ndash;5&deg;. Its bright ejecta is water ice mixed with tholin-like organics, which gives clear sampling targets. The labyrinth terrain, by contrast, is eroded and cut by deep fractures, which makes it dangerous to land in.</p>
             </div>
 
             <h4>The Engineering Challenge:</h4>
@@ -366,8 +398,8 @@
               <div class="tech-stat"><strong>94 K</strong><span>Titan's surface temperature (&minus;179 &deg;C)</span></div>
               <div class="tech-stat"><strong>1.352 m/s&sup2;</strong><span>Titan's gravity, about one-seventh of Earth's</span></div>
               <div class="tech-stat"><strong>8 rotors</strong><span>four arms, each with a coaxial pair</span></div>
-              <div class="tech-stat"><strong>118 N</strong><span>maximum thrust per motor, at 339 rpm</span></div>
-              <div class="tech-stat"><strong>3,552 W</strong><span>maximum total power draw</span></div>
+              <div class="tech-stat"><strong>126 N</strong><span>maximum thrust per motor, at 350 rpm</span></div>
+              <div class="tech-stat"><strong>3,913 W</strong><span>maximum total power draw</span></div>
               <div class="tech-stat"><strong>120&deg;</strong><span>tight turn of the VineBot's tip</span></div>
             </div>
             <table class="card-cost-table card-left-table">
@@ -387,9 +419,9 @@
 
             <h4>My Contribution:</h4>
             <div class="card-subheading">As Engineering Team member: rotorcraft configuration</div>
-            <p>Because of my earlier experience building and flying drones, I was the team member who worked on the rotorcraft configuration. I compared eight layouts (coaxial twin, tricopter, and standard and coaxial quadcopters, hexacopters and octocopters) in four steps:</p>
+            <p>Because of my earlier experience building and flying drones, I was the team member who worked on the rotorcraft configuration. I compared seven layouts (coaxial twin, tricopter, standard quadcopter, hexacopter and octocopter, coaxial hexacopter and coaxial octocopter) in four steps:</p>
             <ol>
-              <li><strong>Mass.</strong> I built a mass budget for each layout (below), with a 15% margin as NASA recommends.</li>
+              <li><strong>Mass.</strong> I built a mass budget for each layout (below), with a 15% margin as NASA recommends. Structure scales with the number of arms and rotors with the number of rotors, so a coaxial layout, which carries its rotors on fewer arms, is lighter than a standard layout with the same number of rotors.</li>
               <li><strong>Weight on Titan.</strong> W = m &times; g, with g = 1.352 m/s&sup2;.</li>
               <li><strong>Thrust and rpm.</strong> Hover thrust equals weight, and we sized maximum thrust at 2.5 times hover for agility, using 0.5 m carbon-fibre propellers. I solved T = C<sub>T</sub> &middot; &rho; &middot; A &middot; (&omega;R)&sup2; for rpm, with &omega; = 2&pi; &times; rpm / 60.</li>
               <li><strong>Power.</strong> From each thrust I calculated hover power, P = T<sup>3/2</sup> / &radic;(2&rho;A), at maximum thrust and at 60% for cruising.</li>
@@ -399,7 +431,8 @@
                 <tr><th>Mass budget item</th><th>Mass</th></tr>
               </thead>
               <tbody>
-                <tr><td>Structure and thermal insulation (silica aerogel)</td><td>40 kg</td></tr>
+                <tr><td>Body and thermal insulation (silica aerogel)</td><td>16 kg</td></tr>
+                <tr><td>Arms (carbon-fibre arm, motor mount, fold joint, harness, insulation)</td><td>3 kg per arm</td></tr>
                 <tr><td>Avionics (dual RAD750 computers, IMUs, navigation sensors)</td><td>15 kg</td></tr>
                 <tr><td>Hazard cameras (LiDAR scanner, cameras, gimbal, dust covers, insulation)</td><td>15 kg</td></tr>
                 <tr><td>Sample collector (the maximum allowed)</td><td>30 kg</td></tr>
@@ -415,14 +448,14 @@
                 <tr><th>Layout</th><th>Max thrust per motor</th><th>Max rpm</th><th>Max total power</th><th>MMRTGs needed alone</th></tr>
               </thead>
               <tbody>
-                <tr><td>Standard quadcopter</td><td>231 N</td><td>474</td><td>4,867 W</td><td>45</td></tr>
-                <tr><td>Standard hexacopter</td><td>165 N</td><td>401</td><td>4,410 W</td><td>40</td></tr>
-                <tr><td>Coaxial hexacopter</td><td>153 N</td><td>386</td><td>3,936 W</td><td>36</td></tr>
-                <tr><td>Standard octocopter</td><td>132 N</td><td>358</td><td>4,208 W</td><td>39</td></tr>
-                <tr class="row-best"><td>Coaxial octocopter (chosen)</td><td>118 N</td><td>339</td><td>3,552 W</td><td>33</td></tr>
+                <tr><td>Standard quadcopter</td><td>221 N</td><td>463</td><td>4,536 W</td><td>42</td></tr>
+                <tr><td>Standard hexacopter</td><td>161 N</td><td>396</td><td>4,252 W</td><td>39</td></tr>
+                <tr><td>Coaxial hexacopter</td><td>96 N</td><td>306</td><td>3,921 W</td><td>36</td></tr>
+                <tr><td>Standard octocopter</td><td>132 N</td><td>358</td><td>4,178 W</td><td>38</td></tr>
+                <tr class="row-best"><td>Coaxial octocopter (chosen)</td><td>126 N</td><td>350</td><td>3,913 W</td><td>36</td></tr>
               </tbody>
             </table>
-            <p>Against a standard quadcopter, the coaxial octocopter needs about half the thrust per motor, about 28% lower rpm and about 27% less total power.</p>
+            <p>Against a standard quadcopter, the coaxial octocopter needs about 43% less thrust per motor, about 24% lower rpm and about 14% less total power. It uses about 6% less power than a standard octocopter and about the same as a coaxial hexacopter, so it was chosen for its redundancy and compact footprint rather than power alone.</p>
             <div class="card-subheading">Why the others lost</div>
             <ul>
               <li><strong>Coaxial twin:</strong> unstable on soft ground and has no redundancy.</li>
@@ -433,7 +466,7 @@
               <li><strong>Coaxial octocopter:</strong> the highest rotor redundancy in a compact footprint. The cost is extra weight and complex wiring.</li>
             </ul>
             <div class="card-subheading">Power source</div>
-            <p>RTGs alone would need an impractical 33 MMRTGs (about 1,485 kg), so we chose a hybrid. Generation 3 LSE134 Li-ion cells supply the high-power bursts, and an MMRTG, the type used on Cassini and planned for Dragonfly, supplies steady baseline power and recharges the battery.</p>
+            <p>RTGs alone would need an impractical 36 MMRTGs (about 1,620 kg), so we chose a hybrid. Generation 3 LSE134 Li-ion cells supply the high-power bursts, and an MMRTG, the type used on Curiosity and Perseverance and planned for Dragonfly, supplies steady baseline power and recharges the battery.</p>
             <div class="card-subheading">Research and support beyond the rotorcraft</div>
             <p>I also researched, and assisted teammates with, four other parts of the mission: hazard detection, the entry sequence, the trajectory, and the surface analysis and site selection.</p>
             <div class="card-subheading">As Team Leader</div>
@@ -453,7 +486,7 @@
                   <tr><td>Hano</td><td>Medium-high science, but an uneven floor and less spectral contrast</td></tr>
                   <tr><td>Ksa</td><td>Old and infilled, with dune intrusion and weak ice signal</td></tr>
                   <tr><td>Forseti</td><td>Easiest flight and fewest slope hazards, but low science return</td></tr>
-                  <tr class="row-best"><td>Sinlap (chosen)</td><td>About 80 km wide, young and well preserved, flat floor, rim about 16&deg;, bright ice-and-organics ejecta for clear targets. Main hazard is mobile dunes on the western rim</td></tr>
+                  <tr class="row-best"><td>Sinlap (chosen)</td><td>About 80 km wide, young and well preserved, flat floor, rim about 16&deg; with floor and interior slopes of only 2&ndash;5&deg;, bright ice-and-organics ejecta for clear targets. Main hazard is mobile dunes on the western rim</td></tr>
                   <tr><td>Afekan</td><td>Large, but old and heavily infilled</td></tr>
                   <tr><td>Soi</td><td>Shallow and degraded, mostly dark sediment, with little exposed ice</td></tr>
                 </tbody>
@@ -490,8 +523,8 @@
               <summary><span class="ta-title">Power</span><span class="ta-key">Li-ion for the bursts, an RTG for the baseline</span></summary>
               <ul>
                 <li>A hybrid of a lithium-ion battery and a multi-mission RTG that recharges the battery between flights.</li>
-                <li>Coaxial octocopter estimate: 444 W per motor and 3,552 W total at maximum, with about 2,131 W for cruising.</li>
-                <li>A full charge takes about 33 hours, and a 30-minute, 40 km flight needs about 10 hours of charging.</li>
+                <li>Coaxial octocopter estimate: 489 W per motor and 3,913 W total at maximum, with about 2,348 W for cruising.</li>
+                <li>A full charge takes about 36 hours, and a 30-minute, 40 km flight needs about 11 hours of charging.</li>
               </ul>
             </details>
             <details class="tech-acc">
@@ -544,6 +577,22 @@
             </details>
             <!-- SHANI: sketches and 3D model images to be added later (assets/shani-sketch-front.jpg, shani-sketch-back.jpg, shani-ksp-3d.jpg) -->
 
+            <div class="card-float-block">
+            <div class="doc-side">
+            <div class="doc-viewer" data-pdf="assets/shani-report-excerpt.pdf">
+              <div class="doc-bar">
+                <div class="doc-title">Technical report (excerpt)<span>S.H.A.N.I. &middot; 14 of 66 pages</span></div>
+                <div class="doc-controls">
+                  <button type="button" class="doc-btn" data-act="out" aria-label="Zoom out">&minus;</button>
+                  <button type="button" class="doc-btn" data-act="in" aria-label="Zoom in">+</button>
+                  <span class="doc-count">Page <b class="doc-cur">1</b> of <b class="doc-total">14</b></span>
+                  <button type="button" class="doc-btn doc-full-btn" data-act="full" aria-label="Full screen">&#x26F6;</button>
+                </div>
+              </div>
+              <div class="doc-scroll"><div class="doc-pages"><p class="doc-loading">Loading the report&hellip;</p></div></div>
+              <div class="doc-foot">Abstract &middot; Table of contents &middot; Introduction &middot; Granular jamming landing pads &middot; Mass approximation &middot; Cryogenic storage &middot; Design sketches and 3D model. <a href="assets/shani-report-excerpt.pdf" target="_blank" rel="noopener">Open as PDF</a></div>
+            </div>
+            </div>
             <h4>Challenges &amp; Technical Solutions:</h4>
             <ol>
               <li><strong>Landing on Titan's unpredictable ground</strong>
@@ -573,15 +622,98 @@
                   <li>Solution: comparison tables of mass, weight on Titan, thrust and rpm per motor pointed to the coaxial octocopter.</li>
                 </ul></li>
             </ol>
+            </div>
 
+            <div class="card-float-block">
+            <div class="deck-side" id="shani-deck" data-pop="deck" data-video="" data-embed="" hidden>
+              <div class="deck-box">
+                <div class="deck-bar">
+                  <div class="deck-title">Final presentation<span>S.H.A.N.I. &middot; Canva</span></div>
+                  <div class="deck-controls">
+                    <button type="button" class="deck-btn deck-slides-btn" data-act="slides" aria-label="View all slides" title="View all slides" hidden>&#x25A6;</button>
+                    <button type="button" class="deck-btn" data-act="pop" aria-label="Detach the presentation" title="Detach / dock">&#x29C9;</button>
+                    <button type="button" class="deck-btn" data-act="full" aria-label="Full screen" title="Full screen">&#x26F6;</button>
+                    <a class="deck-btn deck-open" href="#" target="_blank" rel="noopener" aria-label="Open in a new tab" title="Open in a new tab">&#x2197;</a>
+                  </div>
+                </div>
+                <div class="deck-frame"><iframe title="S.H.A.N.I. final presentation" loading="lazy" allowfullscreen allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                <div class="deck-foot"></div>
+              </div>
+              <div class="deck-ph">Presentation detached. <button type="button" class="deck-dock">Dock it here</button></div>
+            </div>
             <h4>Output:</h4>
             <p>A complete concept design: site choice, route, entry and descent, landing, rotorcraft, sample collection and storage, with mass, thrust and power estimates behind it. What's new is the combination of three Titan-specific systems on one aircraft: the soft VineBot, the electrostatic dust collector and the reusable jamming pads, a use of that technique that is new for Titan.</p>
             <p>I took complete ownership of the presentation and made it myself in Canva. We then presented the project to a scientist, Hugo Garny.</p>
             <p>It is a design study and was not built or tested. Next steps are simulations in Titan-like conditions and testing the pads, dust collector and VineBot in cryogenic, low-gravity setups.</p>
             <!-- SHANI: space for photos / video (Output) -->
+            </div>
 
             <h4>What I Learned:</h4>
             <p>S.H.A.N.I. moved my childhood curiosity about space from interest to practice. I learned how real research is done, including finding sources, citing them properly and working ethically, and I used the same methods in my Cambridge IPQ. I also learned to lead a team of 10 across three sub-teams and to turn a mission idea into a formal technical report and presentation. Working on a real problem made me want to keep doing research in a real environment.</p>
+            <div class="pop-row">
+              <div class="deck-side pop-win" data-pop="img" data-img="" data-alt="Completion certificate" hidden>
+                <div class="deck-box">
+                  <div class="deck-bar">
+                    <div class="deck-title">Completion certificate<span>Junior Space Scientist Programme 2025</span></div>
+                    <div class="deck-controls">
+                      <button type="button" class="deck-btn" data-act="pop" aria-label="Detach" title="Detach / dock">&#x29C9;</button>
+                      <button type="button" class="deck-btn" data-act="full" aria-label="Full screen" title="Full screen">&#x26F6;</button>
+                      <a class="deck-btn deck-open" href="#" target="_blank" rel="noopener" aria-label="Open the original" title="Open the original">&#x2197;</a>
+                    </div>
+                  </div>
+                  <div class="deck-frame"></div>
+                  <div class="deck-foot">Issued by SSERD and Genex Space. Use the full-screen button to read it full size.</div>
+                </div>
+                <div class="deck-ph">Detached. <button type="button" class="deck-dock">Dock it here</button></div>
+              </div>
+              <div class="deck-side pop-win" data-pop="img" data-img="assets/genex-ceo-appreciation.jpg" data-alt="Appreciation from the Co-Founder and CEO of GenEx Space" hidden>
+                <div class="deck-box">
+                  <div class="deck-bar">
+                    <div class="deck-title" title="Appreciation from the Co-Founder and CEO of GenEx Space on LinkedIn">Appreciation from the Co-Founder and CEO of GenEx Space<span>On LinkedIn &middot; Nikhitha Chadde</span></div>
+                    <div class="deck-controls">
+                      <button type="button" class="deck-btn" data-act="pop" aria-label="Detach" title="Detach / dock">&#x29C9;</button>
+                      <button type="button" class="deck-btn" data-act="full" aria-label="Full screen" title="Full screen">&#x26F6;</button>
+                      <a class="deck-btn deck-open" href="#" target="_blank" rel="noopener" aria-label="Open the original" title="Open the original">&#x2197;</a>
+                    </div>
+                  </div>
+                  <div class="deck-frame"></div>
+                  <div class="deck-foot">LinkedIn recommendation. Use the full-screen button to read it full size.</div>
+                </div>
+                <div class="deck-ph">Detached. <button type="button" class="deck-dock">Dock it here</button></div>
+              </div>
+              <div class="deck-side pop-win" data-pop="img" data-img="assets/genex-mentor-appreciation.jpg" data-alt="Appreciation from the mentor" hidden>
+                <div class="deck-box">
+                  <div class="deck-bar">
+                    <div class="deck-title" title="Appreciation from the mentor on LinkedIn">Appreciation from the mentor<span>On LinkedIn &middot; Gauri Bhalerao Garny</span></div>
+                    <div class="deck-controls">
+                      <button type="button" class="deck-btn" data-act="pop" aria-label="Detach" title="Detach / dock">&#x29C9;</button>
+                      <button type="button" class="deck-btn" data-act="full" aria-label="Full screen" title="Full screen">&#x26F6;</button>
+                      <a class="deck-btn deck-open" href="#" target="_blank" rel="noopener" aria-label="Open the original" title="Open the original">&#x2197;</a>
+                    </div>
+                  </div>
+                  <div class="deck-frame"></div>
+                  <div class="deck-foot">LinkedIn recommendation. Use the full-screen button to read it full size.</div>
+                </div>
+                <div class="deck-ph">Detached. <button type="button" class="deck-dock">Dock it here</button></div>
+              </div>
+            </div>
+
+            <div class="slide-row">
+              <div class="deck-side pop-win" id="final-slides">
+                <div class="deck-box">
+                  <div class="deck-bar">
+                    <div class="deck-title">Final presentation<span>Junior Space Scientist Programme 2025 &middot; <b class="slide-cur">1</b> of 3</span></div>
+                    <div class="deck-controls">
+                      <button type="button" class="deck-btn" data-slide="-1" aria-label="Previous photo">&lsaquo;</button>
+                      <button type="button" class="deck-btn" data-slide="1" aria-label="Next photo">&rsaquo;</button>
+                    </div>
+                  </div>
+                  <div class="deck-frame"><img class="pop-img slide-img on" src="assets/final-presentation-1.jpg" alt="Final presentation, photo 1"><img class="pop-img slide-img" src="assets/final-presentation-2.jpg" alt="Final presentation, photo 2" loading="lazy"><img class="pop-img slide-img" src="assets/final-presentation-3.jpg" alt="Final presentation, photo 3" loading="lazy"></div>
+                  <div class="deck-foot">Photos from the final presentation. They change automatically every 4 minutes.</div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
 
@@ -599,6 +731,14 @@
 
             <h4>What Is This Project?</h4>
             <p>The team is developing a wearable EEG/EOG system to detect driver fatigue. It reads brain and eye signals through six electrodes and streams the data to an app via Bluetooth and the ThingSpeak IoT platform. The aim is to catch the signs of fatigue before they become dangerous on the road.</p>
+            <div class="tech-stats">
+              <div class="tech-stat"><strong>6</strong><span>electrodes reading brain and eye signals</span></div>
+              <div class="tech-stat"><strong>250 Hz</strong><span>sampling on each of the two channels</span></div>
+              <div class="tech-stat"><strong>1,956 B</strong><span>of memory left when the firmware crashed</span></div>
+              <div class="tech-stat"><strong>8.8 KB</strong><span>of free memory when the SD card failed</span></div>
+              <div class="tech-stat"><strong>38 KB+</strong><span>of memory freed in five firmware edits</span></div>
+              <div class="tech-stat"><strong>~4 h</strong><span>a day, alongside my A Levels</span></div>
+            </div>
 
             <h4>Starting From Zero:</h4>
             <p>I joined with no background in biosignals, and no training was given. I was handed the problem and the output needed, and learned the rest myself. I learned how EEG captures voltage changes from groups of firing neurons, and why each BioAmp EXG sensor needs three electrodes, including a reference. Every other intern on the team is a final-year university student, and I asked the senior engineers for help when I needed it, for example on where to place the electrodes for reliable readings.</p>
@@ -607,7 +747,7 @@
             <ul>
               <li><strong>Cloud connectivity.</strong> I integrated ThingSpeak into the ESP32 firmware using its API, so the data can be collected and monitored remotely.</li>
               <li><strong>Hardware and design.</strong> As the only person on this product, I am responsible for the device itself. I changed the electrode placement from the earlier prototype so the EEG readings stay independent of eye movement, and made the wearable adjustable so it fits different users.</li>
-              <li><strong>Firmware debugging.</strong> I diagnosed and fixed a series of memory failures that appeared when Wi-Fi, Bluetooth, SD-card logging and ThingSpeak ran together (see below).</li>
+              <li><strong>Firmware debugging.</strong> I diagnosed and fixed a long series of memory, signal and connectivity failures (ranked below).</li>
               <li><strong>Hardware replacement.</strong> When a faulty ESP32 had to be replaced, I installed the CP2102 USB-to-serial driver and changed the partition scheme so the full firmware fit in flash.</li>
               <li><strong>Helping others.</strong> Other interns on the team now ask me for help with their work as well.</li>
             </ul>
@@ -620,20 +760,87 @@
               <tbody>
                 <tr><td>Microcontroller</td><td>ESP32 firmware (Wi-Fi, Bluetooth, SD card, flash partitions)</td></tr>
                 <tr><td>Biosignals</td><td>EEG and EOG acquisition, BioAmp EXG sensors, six-electrode placement</td></tr>
-                <tr><td>Connectivity</td><td>Bluetooth to a phone app; ThingSpeak IoT cloud through its API</td></tr>
+                <tr><td>Sampling</td><td>250 Hz per channel from a hardware timer, 16-byte samples, a 3-second queue</td></tr>
+                <tr><td>Connectivity</td><td>NimBLE Bluetooth to a phone app; ThingSpeak IoT cloud through its API</td></tr>
+                <tr><td>Logging</td><td>Date-stamped CSV files on an SD card</td></tr>
                 <tr><td>Debugging</td><td>Standalone hardware tests, boot logs, heap and memory analysis</td></tr>
               </tbody>
             </table>
 
-            <h4>Challenge &amp; How I Handled It:</h4>
-            <ol>
-              <li><strong>An SD card that worked alone but failed inside the product code</strong>
-                <ul>
-                  <li>Challenge: the SD card mounted fine in a test sketch but failed in the main firmware.</li>
-                  <li>Diagnosis: a standalone test passing all 16 checks ruled out the hardware. The boot logs then showed only 8.8 KB of free RAM, because Wi-Fi, Bluetooth and the sample queue had left too little memory for the card to mount.</li>
-                  <li>Solution: I freed over 38 KB in five targeted firmware edits. I shortened the sample queue, released unused Classic Bluetooth memory before starting BLE, limited the SD library to one open file, and initialised the SD card before Bluetooth, keeping a 1 MHz retry as a fallback.</li>
-                </ul></li>
-            </ol>
+            <h4>Problems I Solved:</h4>
+            <p>Nine of the hardest problems, ranked by how badly they affected the product and how big the fix was. Tap one to open it.</p>
+            <details class="tech-acc">
+              <summary><span class="ta-title">1. Crash loop with almost no memory left</span><span class="ta-key">The device could not run with every feature on</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> With Wi-Fi, Bluetooth, SD logging and ThingSpeak all running, the board crashed in a loop with a &ldquo;Guru Meditation&rdquo; error and only 1,956 bytes of free heap.</li>
+                <li><strong>Cause:</strong> A task on the Wi-Fi and Bluetooth core wrote through a null pointer after a memory request failed. Turning ThingSpeak off made it boot cleanly, which proved RAM was the cause.</li>
+                <li><strong>Fix:</strong> I replaced the Bluedroid Bluetooth library with NimBLE, which uses about half the RAM, changed how connections are detected, and added a live heap reading to the status line. The device then ran with Wi-Fi, ThingSpeak and Bluetooth all on, with no crash.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">2. SD card worked alone but failed in the product</span><span class="ta-key">Only 8.8 KB of memory was free; over 38 KB freed</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> The SD card mounted fine in a test sketch but failed inside the main firmware.</li>
+                <li><strong>Cause:</strong> A standalone test passing all 16 checks ruled out the hardware. The boot logs showed only 8.8 KB of free heap, with the largest free block just 6.6 KB, because Wi-Fi, Bluetooth and the sample queue had left too little memory.</li>
+                <li><strong>Fix:</strong> Five targeted edits freed over 38 KB: a shorter sample queue, releasing unused Classic Bluetooth memory before starting BLE, limiting the SD library to one open file, starting the SD card before Bluetooth, and keeping a 1 MHz retry as a fallback.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">3. Eye movement contaminating the brain signal</span><span class="ta-key">The earlier prototype&rsquo;s EEG could not be trusted</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> In the earlier prototype, eye movements leaked into the EEG channel, so the brain data could not be trusted.</li>
+                <li><strong>Cause:</strong> Electrodes near the eyes pick up blinks. Positions close together cancel each other out, and hair stops electrodes sticking to the scalp.</li>
+                <li><strong>Fix:</strong> I redesigned the electrode placement so the EEG and EOG stay independent, using hair-free positions and a shared reference, and replaced the fixed wearable with an adjustable one that fits different users.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">4. EEG and EOG traces identical</span><span class="ta-key">Every recording looked the same on both channels</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> Both channels showed exactly the same signal, sample for sample.</li>
+                <li><strong>Cause:</strong> It was a hardware fault, not a code bug. A floating input pin picks up whatever the previously read pin was carrying.</li>
+                <li><strong>Fix:</strong> I discarded the first reading after switching pins, waited about 20 &micro;s and averaged four readings, and added a start-up wiring check that warns when a pin is stuck at 0 or 4095.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">5. Not enough RAM for the sample queue</span><span class="ta-key">A 20 KB buffer could not find one block of memory</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> The firmware stopped with &ldquo;not enough RAM for sample queue&rdquo;.</li>
+                <li><strong>Cause:</strong> The queue (1,250 samples of 16 bytes) needs one continuous 20 KB block, and Wi-Fi and Bluetooth had already fragmented the heap.</li>
+                <li><strong>Fix:</strong> I created the queue first, before anything else starts, and guarded against creating it twice. Later I cut it to 750 samples (a 3-second buffer) to free about 8 KB.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">6. Keeping a steady 250 Hz while the radios compete</span><span class="ta-key">Sampling can never be blocked</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> Each channel has to be sampled exactly every 4 ms while Wi-Fi, Bluetooth, SD writes and uploads all compete for the processor.</li>
+                <li><strong>Cause:</strong> Any slow task, such as a bad network or an SD write, could delay a reading and distort the data.</li>
+                <li><strong>Fix:</strong> A hardware timer fires every 4 ms and only wakes a high-priority task on core 1, away from the radio stacks on core 0. The task counts wake-ups, so a late start still handles every tick. If the queue is full, the sample is counted as dropped instead of stalling the clock.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">7. ThingSpeak&rsquo;s upload limit</span><span class="ta-key">Cloud uploads must never block recording</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> ThingSpeak&rsquo;s free plan accepts one update about every 15 seconds, and a slow or lost network could freeze the firmware.</li>
+                <li><strong>Cause:</strong> Uploads over Wi-Fi can take unpredictable time.</li>
+                <li><strong>Fix:</strong> I gave ThingSpeak its own task on core 0 that sends every 16 seconds, with a 4-second timeout. Recording to the SD card carries on even with no Wi-Fi.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">8. Phone app could not find the device</span><span class="ta-key">A 31-byte advertising limit</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> The phone app could not discover the device over Bluetooth.</li>
+                <li><strong>Cause:</strong> The app looks for its own service UUID. That UUID plus the flags uses 21 of the 31 bytes allowed in a Bluetooth advertisement, leaving no room for the device name.</li>
+                <li><strong>Fix:</strong> I advertised the app&rsquo;s UUID and moved the device name into the scan response. I also polled the connection state instead of using callbacks, which changed between library versions.</li>
+              </ul>
+            </details>
+                        <details class="tech-acc">
+              <summary><span class="ta-title">9. SD failed again with plenty of memory free</span><span class="ta-key">It looked like a repeat, but wasn&rsquo;t RAM</span></summary>
+              <ul>
+                <li><strong>Problem:</strong> After the Bluetooth change, the SD card failed again.</li>
+                <li><strong>Cause:</strong> A new debug line showed 168 KB of free heap, so memory was not the cause. The card itself was stuck, and pressing reset does not reset it.</li>
+                <li><strong>Fix:</strong> I split the code into mounting the card (done first, before Wi-Fi) and creating the file (done after the clock syncs, so the file can carry the time). A full USB power-cycle of about 5 seconds clears a stuck card, and I reworded a retry message that wrongly said it was retrying slower.</li>
+              </ul>
+            </details>
 
             <h4>Output:</h4>
             <p>A working prototype of the fatigue detection system, with stable firmware running Wi-Fi, Bluetooth, SD logging and ThingSpeak together on the ESP32 and a redesigned adjustable wearable. It is going to be the base of the confidential product being developed.</p>
@@ -1459,10 +1666,76 @@ var LightboxGallery = (function(){
 
 <script src="assets/cursor.js"></script>
 
-<script type="module">
+
+<script>
 (function(){
-  var host = document.querySelector('.doc-viewer');
-  if (!host) return;
+  var hosts=document.querySelectorAll('[data-pop]');
+  [].forEach.call(hosts,function(host){
+    var kind=host.getAttribute('data-pop');
+    var video=(host.getAttribute('data-video')||'').trim(), embed=(host.getAttribute('data-embed')||'').trim(), img=(host.getAttribute('data-img')||'').trim();
+    if(kind==='deck' && !video && !embed) return;
+    if(kind==='img' && !img) return;
+    host.hidden=false;
+    var box=host.querySelector('.deck-box'), bar=host.querySelector('.deck-bar'), frame=host.querySelector('.deck-frame');
+    var foot=host.querySelector('.deck-foot'), openA=host.querySelector('.deck-open'), ph=host.querySelector('.deck-ph');
+    var embedSrc=embed?(/[?&]embed\b/.test(embed)?embed:embed+(embed.indexOf('?')>-1?'&':'?')+'embed'):'';
+    var mode=null, built=false;
+    function show(m){
+      mode=m; frame.innerHTML='';
+      if(m==='img'){ var im=new Image(); im.alt=host.getAttribute('data-alt')||''; im.src=img; im.className='pop-img'; frame.appendChild(im); openA.href=img; }
+      else if(m==='video'){
+        if(/\.gif(\?|$)/i.test(video)){ var g=new Image(); g.alt='S.H.A.N.I. title slide'; g.src=video; g.className='pop-img pop-cover'; frame.appendChild(g); }
+        else { var v=document.createElement('video'); v.src=video; v.autoplay=true; v.loop=true; v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.className='pop-img pop-cover'; frame.appendChild(v); var pp=v.play(); if(pp&&pp.catch) pp.catch(function(){}); }
+        if(foot) foot.textContent=embedSrc?'Slide 1 plays on a loop. Use the grid button to open all the slides.':'Slide 1 of the final presentation.';
+        if(embed) openA.href=embed.replace(/[?&]embed\b/,'');
+      }
+      else if(m==='embed'){ var f=document.createElement('iframe'); f.title='S.H.A.N.I. final presentation'; f.setAttribute('allowfullscreen',''); f.setAttribute('allow','fullscreen'); f.referrerPolicy='strict-origin-when-cross-origin'; f.src=embedSrc; frame.appendChild(f); if(foot) foot.textContent='All slides. Use the arrows inside the frame; use the grid button to go back to the looping title slide.'; openA.href=embed.replace(/[?&]embed\b/,''); }
+    }
+    function build(){ if(built) return; built=true; show(kind==='img'?'img':(video?'video':'embed')); }
+    if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ build(); io.disconnect(); } },{rootMargin:'200px'}); io.observe(host); } else build();
+    var sb=host.querySelector('.deck-slides-btn');
+    if(sb && video && embedSrc){ sb.hidden=false; sb.addEventListener('click',function(){ build(); show(mode==='embed'?'video':'embed'); }); }
+    function setDetached(on){
+      if(on){ ph.style.height=box.offsetHeight+'px'; host.classList.add('deck-detached'); box.style.left=''; box.style.top=''; box.style.right='18px'; box.style.bottom='18px'; }
+      else { host.classList.remove('deck-detached'); box.removeAttribute('style'); }
+    }
+    host.querySelector('[data-act="pop"]').addEventListener('click',function(){ setDetached(!host.classList.contains('deck-detached')); });
+    host.querySelector('.deck-dock').addEventListener('click',function(){ setDetached(false); });
+    function setFull(on){ box.classList.toggle('deck-fullscreen',on); document.body.classList.toggle('doc-lock',on); }
+    host.querySelector('[data-act="full"]').addEventListener('click',function(){ setFull(!box.classList.contains('deck-fullscreen')); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && box.classList.contains('deck-fullscreen')) setFull(false); });
+    var drag=null;
+    bar.addEventListener('pointerdown',function(e){
+      if(!host.classList.contains('deck-detached')||box.classList.contains('deck-fullscreen')||e.target.closest('.deck-btn')) return;
+      var r=box.getBoundingClientRect(); drag={dx:e.clientX-r.left,dy:e.clientY-r.top};
+      box.style.left=r.left+'px'; box.style.top=r.top+'px'; box.style.right='auto'; box.style.bottom='auto';
+      frame.style.pointerEvents='none'; bar.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    bar.addEventListener('pointermove',function(e){
+      if(!drag) return;
+      box.style.left=Math.max(0,Math.min(window.innerWidth-80,e.clientX-drag.dx))+'px'; box.style.top=Math.max(0,Math.min(window.innerHeight-40,e.clientY-drag.dy))+'px';
+    });
+    function end(){ drag=null; frame.style.pointerEvents=''; }
+    bar.addEventListener('pointerup',end); bar.addEventListener('pointercancel',end);
+  });
+  [].forEach.call(document.querySelectorAll('.pop-row'),function(r){ if(!r.querySelector('[data-pop]:not([hidden])')) r.hidden=true; });
+})();
+</script>
+
+<script>
+(function(){
+  var host=document.getElementById('final-slides'); if(!host) return;
+  var imgs=[].slice.call(host.querySelectorAll('.slide-img')), cur=host.querySelector('.slide-cur'), n=0, t;
+  var DELAY=4*60*1000;
+  function go(i){ imgs[n].classList.remove('on'); n=(i+imgs.length)%imgs.length; imgs[n].classList.add('on'); cur.textContent=n+1; }
+  function arm(){ clearInterval(t); t=setInterval(function(){ go(n+1); },DELAY); }
+  host.addEventListener('click',function(e){ var b=e.target.closest('[data-slide]'); if(!b) return; go(n+parseInt(b.getAttribute('data-slide'),10)); arm(); });
+  arm();
+})();
+</script>
+
+<script type="module">
+[].forEach.call(document.querySelectorAll('.doc-viewer'),function(host){
   var url = host.getAttribute('data-pdf');
   var pagesEl = host.querySelector('.doc-pages');
   var scrollEl = host.querySelector('.doc-scroll');
@@ -1565,7 +1838,7 @@ var LightboxGallery = (function(){
     clearTimeout(rt);
     rt = setTimeout(function(){ if (pdf && Math.abs(scrollEl.clientWidth - lastW) > 8) renderAll(); }, 250);
   });
-})();
+});
 </script>
 </body>
 </html>
