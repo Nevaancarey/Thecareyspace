@@ -289,24 +289,69 @@
             <p>Solar integration shortened the flight. Carrying the array cost about 34 times more power than it produced, so it recovered only around 2 s of the 63 s lost. Two of the ten days were removed from the analysis: a loose connection forced a landing on one, and a passing cloud cut the solar output on another.</p>
             <p>To break even, the array would need to produce about 0.22 W for every gram it adds. Mine produced about 0.006 W per gram. Even at 25% efficiency and full sunlight, the same area could only give about 7.35 W, so a result like this cannot be rescued on a standard F450 frame.</p>
 
+            <div class="card-float-block">
+            <div class="doc-side">
+            <div class="doc-viewer" data-pdf="assets/cipq-report-excerpt.pdf">
+              <div class="doc-bar">
+                <div class="doc-title">Research report (excerpt)<span>CIPQ &middot; excerpt</span></div>
+                <div class="doc-controls">
+                  <button type="button" class="doc-btn" data-act="out" aria-label="Zoom out">&minus;</button>
+                  <button type="button" class="doc-btn" data-act="in" aria-label="Zoom in">+</button>
+                  <span class="doc-count">Page <b class="doc-cur">1</b> of <b class="doc-total">9</b></span>
+                  <button type="button" class="doc-btn doc-full-btn" data-act="full" aria-label="Full screen">&#x26F6;</button>
+                </div>
+              </div>
+              <div class="doc-scroll"><div class="doc-pages"><p class="doc-loading">Loading the report&hellip;</p></div></div>
+              <div class="doc-foot">Title page &middot; Introduction &middot; Technical details &middot; Results &middot; Data analysis &middot; Conclusion. <a href="assets/cipq-report-excerpt.pdf" target="_blank" rel="noopener">Open as PDF</a></div>
+            </div>
+            </div>
             <h4>Challenges &amp; How I Handled Them:</h4>
             <ol>
-              <li><strong>Connecting the array to the battery</strong>
+              <li><strong>Flying the same drone with and without the array</strong>
                 <ul>
-                  <li>Challenge: my first plan was to charge the battery from the array in flight, but a LiPo needs constant-current, constant-voltage balanced charging and my buck converter cannot do that. A parallel power path would have needed a new circuit and more cost and time than the project allowed.</li>
-                  <li>Solution: I mounted the array without connecting it, measured its output separately, and combined the two data sets by calculation. The mass penalty is still captured directly in the flights.</li>
-                </ul></li>
-              <li><strong>Fitting panels on an F450</strong>
+                  <li>Challenge: the test needed the identical drone flown both ways, so the array could not be a permanent modification.</li>
+                  <li>Solution: I built the array on a detachable foam-board frame that lowers around the flight controller, so one drone gave both the control and the mounted flights.</li>
+                </ul>
+              </li>
+              <li><strong>The INA219 sensor was not detected</strong>
                 <ul>
-                  <li>Challenge: the frame has very little usable area, and the array could not block the propellers' airflow.</li>
-                  <li>Solution: I mounted the array on a foam-board frame lowered around the flight controller, and moved from 10-inch to 8-inch propellers to make room for it.</li>
-                </ul></li>
-              <li><strong>Measuring the array's current</strong>
+                  <li>Challenge: the Arduino could not find the current sensor on its I&sup2;C connection.</li>
+                  <li>Solution: I checked the wiring step by step and traced the fault to a flat 9 V battery powering the circuit, not the wiring.</li>
+                </ul>
+              </li>
+              <li><strong>Logging the array's output</strong>
                 <ul>
-                  <li>Challenge: I had no way to log the panels' current output.</li>
-                  <li>Solution: I built an Arduino-based measurement circuit with an INA219 sensor that logged the data to a spreadsheet.</li>
-                </ul></li>
+                  <li>Challenge: my first sketches had code errors, and I wanted live readings saved straight to a spreadsheet.</li>
+                  <li>Solution: I fixed the code and wrote a Python script that displays live readings and appends them to an Excel file, run from the Command Prompt.</li>
+                </ul>
+              </li>
+              <li><strong>A smoking battery and ESC</strong>
+                <ul>
+                  <li>Challenge: after I changed a power-module calibration setting, a battery and an ESC smoked.</li>
+                  <li>Solution: I stopped, made everything safe, and tested the ESC and motor for shorts. Since that setting only scales readings in software, I narrowed the cause to a hardware fault.</li>
+                </ul>
+              </li>
+              <li><strong>Array voltage versus the converter</strong>
+                <ul>
+                  <li>Challenge: six 5 V panels in series give about 30 V, with 33&ndash;36 V open-circuit, and the LM2596 buck converter accepts at most 40 V.</li>
+                  <li>Solution: I kept the array inside that limit, added two 2,200 &micro;F capacitors to smooth the input, and regulated the output to 12.6 V.</li>
+                </ul>
+              </li>
+              <li><strong>Changing weather between flights</strong>
+                <ul>
+                  <li>Challenge: wind, temperature and sunlight change from day to day and could hide the effect I was measuring.</li>
+                  <li>Solution: I flew a control and a mounted flight on the same day, at the same site and in the same 11:00&ndash;13:00 window, and removed runs with average wind above 3 m/s or irradiance below 500 W/m&sup2;.</li>
+                </ul>
+              </li>
+              <li><strong>Choosing what to measure</strong>
+                <ul>
+                  <li>Challenge: battery voltage alone is a poor measure of endurance.</li>
+                  <li>Solution: I switched to hover time from a full 12.6 V charge to 11.1 V, which is direct and repeatable.</li>
+                </ul>
+              </li>
             </ol>
+
+            </div>
 
             <h4>Limitations &amp; Next Steps:</h4>
             <p>The study covers ten days at one site in one season, uses polycrystalline panels without an MPPT controller, and takes irradiance from an hourly dataset about 5 km away. The negative result holds even under best-case assumptions. Next steps would be high-efficiency monocrystalline cells, a larger array on a purpose-designed frame, and a verified parallel power circuit with proper charge control.</p>
@@ -580,18 +625,19 @@
             </div>
 
             <div class="card-float-block">
-            <div class="deck-side" id="shani-deck" data-embed="slide.html">
+            <div class="deck-side" id="shani-deck" data-pop="deck" data-video="" data-embed="" hidden>
               <div class="deck-box">
                 <div class="deck-bar">
                   <div class="deck-title">Final presentation<span>S.H.A.N.I. &middot; Canva</span></div>
                   <div class="deck-controls">
+                    <button type="button" class="deck-btn deck-slides-btn" data-act="slides" aria-label="View all slides" title="View all slides" hidden>&#x25A6;</button>
                     <button type="button" class="deck-btn" data-act="pop" aria-label="Detach the presentation" title="Detach / dock">&#x29C9;</button>
                     <button type="button" class="deck-btn" data-act="full" aria-label="Full screen" title="Full screen">&#x26F6;</button>
                     <a class="deck-btn deck-open" href="#" target="_blank" rel="noopener" aria-label="Open in a new tab" title="Open in a new tab">&#x2197;</a>
                   </div>
                 </div>
                 <div class="deck-frame"><iframe title="S.H.A.N.I. final presentation" loading="lazy" allowfullscreen allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-                <div class="deck-foot">Opens on slide 1. Use the arrows inside the frame to move through the slides.</div>
+                <div class="deck-foot"></div>
               </div>
               <div class="deck-ph">Presentation detached. <button type="button" class="deck-dock">Dock it here</button></div>
             </div>
@@ -604,6 +650,70 @@
 
             <h4>What I Learned:</h4>
             <p>S.H.A.N.I. moved my childhood curiosity about space from interest to practice. I learned how real research is done, including finding sources, citing them properly and working ethically, and I used the same methods in my Cambridge IPQ. I also learned to lead a team of 10 across three sub-teams and to turn a mission idea into a formal technical report and presentation. Working on a real problem made me want to keep doing research in a real environment.</p>
+            <div class="pop-row">
+              <div class="deck-side pop-win" data-pop="img" data-img="" data-alt="Completion certificate" hidden>
+                <div class="deck-box">
+                  <div class="deck-bar">
+                    <div class="deck-title">Completion certificate<span>Junior Space Scientist Programme 2025</span></div>
+                    <div class="deck-controls">
+                      <button type="button" class="deck-btn" data-act="pop" aria-label="Detach" title="Detach / dock">&#x29C9;</button>
+                      <button type="button" class="deck-btn" data-act="full" aria-label="Full screen" title="Full screen">&#x26F6;</button>
+                      <a class="deck-btn deck-open" href="#" target="_blank" rel="noopener" aria-label="Open the original" title="Open the original">&#x2197;</a>
+                    </div>
+                  </div>
+                  <div class="deck-frame"></div>
+                  <div class="deck-foot">Issued by SSERD and Genex Space. Use the full-screen button to read it full size.</div>
+                </div>
+                <div class="deck-ph">Detached. <button type="button" class="deck-dock">Dock it here</button></div>
+              </div>
+              <div class="deck-side pop-win" data-pop="img" data-img="assets/genex-ceo-appreciation.jpg" data-alt="Appreciation from the Co-Founder and CEO of GenEx Space" hidden>
+                <div class="deck-box">
+                  <div class="deck-bar">
+                    <div class="deck-title" title="Appreciation from the Co-Founder and CEO of GenEx Space on LinkedIn">Appreciation from the Co-Founder and CEO of GenEx Space<span>On LinkedIn &middot; Nikhitha Chadde</span></div>
+                    <div class="deck-controls">
+                      <button type="button" class="deck-btn" data-act="pop" aria-label="Detach" title="Detach / dock">&#x29C9;</button>
+                      <button type="button" class="deck-btn" data-act="full" aria-label="Full screen" title="Full screen">&#x26F6;</button>
+                      <a class="deck-btn deck-open" href="#" target="_blank" rel="noopener" aria-label="Open the original" title="Open the original">&#x2197;</a>
+                    </div>
+                  </div>
+                  <div class="deck-frame"></div>
+                  <div class="deck-foot">LinkedIn recommendation. Use the full-screen button to read it full size.</div>
+                </div>
+                <div class="deck-ph">Detached. <button type="button" class="deck-dock">Dock it here</button></div>
+              </div>
+              <div class="deck-side pop-win" data-pop="img" data-img="assets/genex-mentor-appreciation.jpg" data-alt="Appreciation from the mentor" hidden>
+                <div class="deck-box">
+                  <div class="deck-bar">
+                    <div class="deck-title" title="Appreciation from the mentor on LinkedIn">Appreciation from the mentor<span>On LinkedIn &middot; Gauri Bhalerao Garny</span></div>
+                    <div class="deck-controls">
+                      <button type="button" class="deck-btn" data-act="pop" aria-label="Detach" title="Detach / dock">&#x29C9;</button>
+                      <button type="button" class="deck-btn" data-act="full" aria-label="Full screen" title="Full screen">&#x26F6;</button>
+                      <a class="deck-btn deck-open" href="#" target="_blank" rel="noopener" aria-label="Open the original" title="Open the original">&#x2197;</a>
+                    </div>
+                  </div>
+                  <div class="deck-frame"></div>
+                  <div class="deck-foot">LinkedIn recommendation. Use the full-screen button to read it full size.</div>
+                </div>
+                <div class="deck-ph">Detached. <button type="button" class="deck-dock">Dock it here</button></div>
+              </div>
+            </div>
+
+            <div class="slide-row">
+              <div class="deck-side pop-win" id="final-slides">
+                <div class="deck-box">
+                  <div class="deck-bar">
+                    <div class="deck-title">Final presentation<span>Junior Space Scientist Programme 2025 &middot; <b class="slide-cur">1</b> of 3</span></div>
+                    <div class="deck-controls">
+                      <button type="button" class="deck-btn" data-slide="-1" aria-label="Previous photo">&lsaquo;</button>
+                      <button type="button" class="deck-btn" data-slide="1" aria-label="Next photo">&rsaquo;</button>
+                    </div>
+                  </div>
+                  <div class="deck-frame"><img class="pop-img slide-img on" src="assets/final-presentation-1.jpg" alt="Final presentation, photo 1"><img class="pop-img slide-img" src="assets/final-presentation-2.jpg" alt="Final presentation, photo 2" loading="lazy"><img class="pop-img slide-img" src="assets/final-presentation-3.jpg" alt="Final presentation, photo 3" loading="lazy"></div>
+                  <div class="deck-foot">Photos from the final presentation. They change automatically every 4 minutes.</div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
 
@@ -658,7 +768,7 @@
             </table>
 
             <h4>Problems I Solved:</h4>
-            <p>Ten of the hardest problems, ranked by how badly they affected the product and how big the fix was. Tap one to open it.</p>
+            <p>Nine of the hardest problems, ranked by how badly they affected the product and how big the fix was. Tap one to open it.</p>
             <details class="tech-acc">
               <summary><span class="ta-title">1. Crash loop with almost no memory left</span><span class="ta-key">The device could not run with every feature on</span></summary>
               <ul>
@@ -723,16 +833,8 @@
                 <li><strong>Fix:</strong> I advertised the app&rsquo;s UUID and moved the device name into the scan response. I also polled the connection state instead of using callbacks, which changed between library versions.</li>
               </ul>
             </details>
-            <details class="tech-acc">
-              <summary><span class="ta-title">9. Repeating &ldquo;hills&rdquo; in the EEG</span><span class="ta-key">Not heartbeat, breathing or the cloud upload</span></summary>
-              <ul>
-                <li><strong>Problem:</strong> The EEG showed a group of three hills every 2&ndash;3 seconds.</li>
-                <li><strong>Cause:</strong> I ruled out the heartbeat, breathing and ThingSpeak. The pattern matched the status LED&rsquo;s &ldquo;three flashes every two seconds&rdquo; code, which signals an SD failure and drew current from the shared 3.3 V supply.</li>
-                <li><strong>Fix:</strong> Fixing the SD fault removed the pattern, and a capacitor on the sensors&rsquo; supply helps further.</li>
-              </ul>
-            </details>
-            <details class="tech-acc">
-              <summary><span class="ta-title">10. SD failed again with plenty of memory free</span><span class="ta-key">It looked like a repeat, but wasn&rsquo;t RAM</span></summary>
+                        <details class="tech-acc">
+              <summary><span class="ta-title">9. SD failed again with plenty of memory free</span><span class="ta-key">It looked like a repeat, but wasn&rsquo;t RAM</span></summary>
               <ul>
                 <li><strong>Problem:</strong> After the Bluetooth change, the SD card failed again.</li>
                 <li><strong>Cause:</strong> A new debug line showed 168 KB of free heap, so memory was not the cause. The card itself was stuck, and pressing reset does not reset it.</li>
@@ -1564,50 +1666,76 @@ var LightboxGallery = (function(){
 
 <script src="assets/cursor.js"></script>
 
+
 <script>
 (function(){
-  var host=document.getElementById('shani-deck'); if(!host) return;
-  var raw=(host.getAttribute('data-embed')||'').trim(); if(!raw) return;
-  var box=host.querySelector('.deck-box'), bar=host.querySelector('.deck-bar'), fr=host.querySelector('iframe');
-  var src=/[?&]embed\b/.test(raw)?raw:raw+(raw.indexOf('?')>-1?'&':'?')+'embed';
-  host.querySelector('.deck-open').href=raw.replace(/[?&]embed\b/,'');
-  var loaded=false;
-  function load(){ if(loaded) return; loaded=true; fr.src=src; }
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ load(); io.disconnect(); } },{rootMargin:'200px'});
-    io.observe(host);
-  } else load();
-  var ph=host.querySelector('.deck-ph');
-  function setDetached(on){
-    if(on){ ph.style.height=box.offsetHeight+'px'; host.classList.add('deck-detached'); box.style.left=''; box.style.top=''; box.style.right='18px'; box.style.bottom='18px'; }
-    else { host.classList.remove('deck-detached'); box.removeAttribute('style'); }
-  }
-  host.querySelector('[data-act="pop"]').addEventListener('click',function(){ setDetached(!host.classList.contains('deck-detached')); });
-  host.querySelector('.deck-dock').addEventListener('click',function(){ setDetached(false); });
-  function setFull(on){ box.classList.toggle('deck-fullscreen',on); document.body.classList.toggle('doc-lock',on); }
-  host.querySelector('[data-act="full"]').addEventListener('click',function(){ setFull(!box.classList.contains('deck-fullscreen')); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && box.classList.contains('deck-fullscreen')) setFull(false); });
-  var drag=null;
-  bar.addEventListener('pointerdown',function(e){
-    if(!host.classList.contains('deck-detached')||box.classList.contains('deck-fullscreen')||e.target.closest('.deck-btn')) return;
-    var r=box.getBoundingClientRect(); drag={dx:e.clientX-r.left,dy:e.clientY-r.top};
-    box.style.left=r.left+'px'; box.style.top=r.top+'px'; box.style.right='auto'; box.style.bottom='auto';
-    fr.style.pointerEvents='none'; bar.setPointerCapture(e.pointerId); e.preventDefault();
+  var hosts=document.querySelectorAll('[data-pop]');
+  [].forEach.call(hosts,function(host){
+    var kind=host.getAttribute('data-pop');
+    var video=(host.getAttribute('data-video')||'').trim(), embed=(host.getAttribute('data-embed')||'').trim(), img=(host.getAttribute('data-img')||'').trim();
+    if(kind==='deck' && !video && !embed) return;
+    if(kind==='img' && !img) return;
+    host.hidden=false;
+    var box=host.querySelector('.deck-box'), bar=host.querySelector('.deck-bar'), frame=host.querySelector('.deck-frame');
+    var foot=host.querySelector('.deck-foot'), openA=host.querySelector('.deck-open'), ph=host.querySelector('.deck-ph');
+    var embedSrc=embed?(/[?&]embed\b/.test(embed)?embed:embed+(embed.indexOf('?')>-1?'&':'?')+'embed'):'';
+    var mode=null, built=false;
+    function show(m){
+      mode=m; frame.innerHTML='';
+      if(m==='img'){ var im=new Image(); im.alt=host.getAttribute('data-alt')||''; im.src=img; im.className='pop-img'; frame.appendChild(im); openA.href=img; }
+      else if(m==='video'){
+        if(/\.gif(\?|$)/i.test(video)){ var g=new Image(); g.alt='S.H.A.N.I. title slide'; g.src=video; g.className='pop-img pop-cover'; frame.appendChild(g); }
+        else { var v=document.createElement('video'); v.src=video; v.autoplay=true; v.loop=true; v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.className='pop-img pop-cover'; frame.appendChild(v); var pp=v.play(); if(pp&&pp.catch) pp.catch(function(){}); }
+        if(foot) foot.textContent=embedSrc?'Slide 1 plays on a loop. Use the grid button to open all the slides.':'Slide 1 of the final presentation.';
+        if(embed) openA.href=embed.replace(/[?&]embed\b/,'');
+      }
+      else if(m==='embed'){ var f=document.createElement('iframe'); f.title='S.H.A.N.I. final presentation'; f.setAttribute('allowfullscreen',''); f.setAttribute('allow','fullscreen'); f.referrerPolicy='strict-origin-when-cross-origin'; f.src=embedSrc; frame.appendChild(f); if(foot) foot.textContent='All slides. Use the arrows inside the frame; use the grid button to go back to the looping title slide.'; openA.href=embed.replace(/[?&]embed\b/,''); }
+    }
+    function build(){ if(built) return; built=true; show(kind==='img'?'img':(video?'video':'embed')); }
+    if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ build(); io.disconnect(); } },{rootMargin:'200px'}); io.observe(host); } else build();
+    var sb=host.querySelector('.deck-slides-btn');
+    if(sb && video && embedSrc){ sb.hidden=false; sb.addEventListener('click',function(){ build(); show(mode==='embed'?'video':'embed'); }); }
+    function setDetached(on){
+      if(on){ ph.style.height=box.offsetHeight+'px'; host.classList.add('deck-detached'); box.style.left=''; box.style.top=''; box.style.right='18px'; box.style.bottom='18px'; }
+      else { host.classList.remove('deck-detached'); box.removeAttribute('style'); }
+    }
+    host.querySelector('[data-act="pop"]').addEventListener('click',function(){ setDetached(!host.classList.contains('deck-detached')); });
+    host.querySelector('.deck-dock').addEventListener('click',function(){ setDetached(false); });
+    function setFull(on){ box.classList.toggle('deck-fullscreen',on); document.body.classList.toggle('doc-lock',on); }
+    host.querySelector('[data-act="full"]').addEventListener('click',function(){ setFull(!box.classList.contains('deck-fullscreen')); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && box.classList.contains('deck-fullscreen')) setFull(false); });
+    var drag=null;
+    bar.addEventListener('pointerdown',function(e){
+      if(!host.classList.contains('deck-detached')||box.classList.contains('deck-fullscreen')||e.target.closest('.deck-btn')) return;
+      var r=box.getBoundingClientRect(); drag={dx:e.clientX-r.left,dy:e.clientY-r.top};
+      box.style.left=r.left+'px'; box.style.top=r.top+'px'; box.style.right='auto'; box.style.bottom='auto';
+      frame.style.pointerEvents='none'; bar.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    bar.addEventListener('pointermove',function(e){
+      if(!drag) return;
+      box.style.left=Math.max(0,Math.min(window.innerWidth-80,e.clientX-drag.dx))+'px'; box.style.top=Math.max(0,Math.min(window.innerHeight-40,e.clientY-drag.dy))+'px';
+    });
+    function end(){ drag=null; frame.style.pointerEvents=''; }
+    bar.addEventListener('pointerup',end); bar.addEventListener('pointercancel',end);
   });
-  bar.addEventListener('pointermove',function(e){
-    if(!drag) return;
-    var x=Math.max(0,Math.min(window.innerWidth-80,e.clientX-drag.dx)), y=Math.max(0,Math.min(window.innerHeight-40,e.clientY-drag.dy));
-    box.style.left=x+'px'; box.style.top=y+'px';
-  });
-  function end(){ drag=null; fr.style.pointerEvents=''; }
-  bar.addEventListener('pointerup',end); bar.addEventListener('pointercancel',end);
+  [].forEach.call(document.querySelectorAll('.pop-row'),function(r){ if(!r.querySelector('[data-pop]:not([hidden])')) r.hidden=true; });
+})();
+</script>
+
+<script>
+(function(){
+  var host=document.getElementById('final-slides'); if(!host) return;
+  var imgs=[].slice.call(host.querySelectorAll('.slide-img')), cur=host.querySelector('.slide-cur'), n=0, t;
+  var DELAY=4*60*1000;
+  function go(i){ imgs[n].classList.remove('on'); n=(i+imgs.length)%imgs.length; imgs[n].classList.add('on'); cur.textContent=n+1; }
+  function arm(){ clearInterval(t); t=setInterval(function(){ go(n+1); },DELAY); }
+  host.addEventListener('click',function(e){ var b=e.target.closest('[data-slide]'); if(!b) return; go(n+parseInt(b.getAttribute('data-slide'),10)); arm(); });
+  arm();
 })();
 </script>
 
 <script type="module">
-(function(){
-  var host = document.querySelector('.doc-viewer');
-  if (!host) return;
+[].forEach.call(document.querySelectorAll('.doc-viewer'),function(host){
   var url = host.getAttribute('data-pdf');
   var pagesEl = host.querySelector('.doc-pages');
   var scrollEl = host.querySelector('.doc-scroll');
@@ -1710,7 +1838,7 @@ var LightboxGallery = (function(){
     clearTimeout(rt);
     rt = setTimeout(function(){ if (pdf && Math.abs(scrollEl.clientWidth - lastW) > 8) renderAll(); }, 250);
   });
-})();
+});
 </script>
 </body>
 </html>
