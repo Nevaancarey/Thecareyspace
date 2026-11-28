@@ -642,3 +642,13 @@
   .slide-dot{width:9px; height:9px; padding:0; border-radius:50%; border:1px solid var(--steel); background:transparent; cursor:pointer;}
   .slide-dot.on{background:var(--accent); border-color:var(--accent);}
   @media (max-width:760px){ .reco-row, .slide-row{flex-direction:column; gap:14px;} .reco-fig{width:100%;} }
+
+  .reco-row{align-items:flex-start; justify-content:space-between; gap:0;}
+  .reco-row .cert-fig{width:40%;}
+  .reco-stack{width:calc(50.66% - 38px); display:flex; flex-direction:column; gap:14px;}
+  .reco-stack .reco-fig{width:100%;}
+  .reco-fig figcaption{height:28px; box-sizing:border-box; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block;}
+  .reco-fig img{height:auto;}
+  .reco-fig.slide-float{float:right; width:46%; margin:0 0 14px 22px;}
+  .reco-fig.slide-float figcaption{display:flex; justify-content:space-between; align-items:center;}
+  @media (max-width:760px){ .reco-row .cert-fig, .reco-stack{width:100%;} .reco-fig.slide-float{float:none; width:100%; margin:0 0 14px;} }
