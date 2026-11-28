@@ -328,16 +328,18 @@
             <p><strong>My role:</strong> Researched the design of the rotorcraft to land on Titan, and led an international team of 10 members</p>
 
             <div class="card-float-block">
-            <div class="shani-evidence">
-              <div class="shani-evidence-label">From our technical report <span>(66 pages) - click to enlarge</span></div>
-              <div class="shani-evidence-grid">
-                <img src="assets/shani-report-abstract.jpg" alt="Technical report page: Abstract" data-lb-ratio="0.7727" loading="lazy">
-                <img src="assets/shani-report-contents.jpg" alt="Technical report page: Table of contents" data-lb-ratio="0.7727" loading="lazy">
-                <img src="assets/shani-report-introduction.jpg" alt="Technical report page: Introduction" data-lb-ratio="0.7727" loading="lazy">
-                <img src="assets/shani-report-landing-pads.jpg" alt="Technical report page: Granular jamming landing pads" data-lb-ratio="0.7727" loading="lazy">
-                <img src="assets/shani-report-mass.jpg" alt="Technical report page: Mass approximation, Section 3" data-lb-ratio="0.7727" loading="lazy">
-                <img src="assets/shani-report-storage.jpg" alt="Technical report page: Cryogenic storage" data-lb-ratio="0.7727" loading="lazy">
+            <div class="doc-viewer" data-pdf="assets/shani-report-excerpt.pdf">
+              <div class="doc-bar">
+                <div class="doc-title">Technical report (excerpt)<span>S.H.A.N.I. &middot; 11 of 66 pages</span></div>
+                <div class="doc-controls">
+                  <button type="button" class="doc-btn" data-act="out" aria-label="Zoom out">&minus;</button>
+                  <button type="button" class="doc-btn" data-act="in" aria-label="Zoom in">+</button>
+                  <span class="doc-count">Page <b class="doc-cur">1</b> of <b class="doc-total">11</b></span>
+                  <button type="button" class="doc-btn doc-full-btn" data-act="full" aria-label="Full screen">&#x26F6;</button>
+                </div>
               </div>
+              <div class="doc-scroll"><div class="doc-pages"><p class="doc-loading">Loading the report&hellip;</p></div></div>
+              <div class="doc-foot">Abstract &middot; Table of contents &middot; Introduction &middot; Granular jamming landing pads &middot; Mass approximation &middot; Cryogenic storage. <a href="assets/shani-report-excerpt.pdf" target="_blank" rel="noopener">Open as PDF</a></div>
             </div>
             <h4>Why This Project:</h4>
             <p>My curiosity about space and astronomy goes back to my childhood. I attended a Pehli Udaan camp, where I was first introduced to aerodynamic concepts. That interest stayed with me, and S.H.A.N.I. is where it came together, as I applied those ideas to a real design problem. It also taught me how research is actually done, including methods and ethics, which I later used in my Cambridge IPQ project. Doing that made me want to work on a problem in a real environment.</p>
@@ -1456,5 +1458,114 @@ var LightboxGallery = (function(){
 </div>
 
 <script src="assets/cursor.js"></script>
+
+<script type="module">
+(function(){
+  var host = document.querySelector('.doc-viewer');
+  if (!host) return;
+  var url = host.getAttribute('data-pdf');
+  var pagesEl = host.querySelector('.doc-pages');
+  var scrollEl = host.querySelector('.doc-scroll');
+  var curEl = host.querySelector('.doc-cur');
+  var totalEl = host.querySelector('.doc-total');
+  var pdf = null, started = false, zoom = 1, lastW = 0, rendering = 0;
+  var pageEls = [];
+
+  function fail(){
+    pagesEl.innerHTML = '<p class="doc-loading">The viewer could not load. <a href="' + url + '" target="_blank" rel="noopener">Open the report excerpt as a PDF</a>.</p>';
+  }
+
+  function availWidth(){
+    var w = scrollEl.clientWidth - 28;
+    return Math.max(220, w);
+  }
+
+  async function renderAll(){
+    if (!pdf) return;
+    var token = ++rendering;
+    var cap = host.classList.contains('doc-fullscreen') ? 1000 : 820;
+    var w = Math.min(availWidth(), cap) * zoom;
+    lastW = scrollEl.clientWidth;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    for (var i = 0; i < pdf.numPages; i++){
+      if (token !== rendering) return;
+      var page = await pdf.getPage(i + 1);
+      var base = page.getViewport({ scale: 1 });
+      var scale = w / base.width;
+      var vp = page.getViewport({ scale: scale * dpr });
+      var wrap = pageEls[i];
+      var canvas = wrap.querySelector('canvas');
+      canvas.width = Math.floor(vp.width);
+      canvas.height = Math.floor(vp.height);
+      canvas.style.width = Math.floor(vp.width / dpr) + 'px';
+      canvas.style.height = Math.floor(vp.height / dpr) + 'px';
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+    }
+  }
+
+  async function start(){
+    if (started) return;
+    started = true;
+    try {
+      var lib = await import('./assets/pdfviewer.js');
+      lib.GlobalWorkerOptions.workerSrc = './assets/pdfviewer.worker.js';
+      pdf = await lib.getDocument({ url: url }).promise;
+      totalEl.textContent = pdf.numPages;
+      pagesEl.innerHTML = '';
+      pageEls = [];
+      for (var i = 0; i < pdf.numPages; i++){
+        var wrap = document.createElement('div');
+        wrap.className = 'doc-page';
+        wrap.appendChild(document.createElement('canvas'));
+        pagesEl.appendChild(wrap);
+        pageEls.push(wrap);
+      }
+      await renderAll();
+    } catch (err) {
+      started = false;
+      fail();
+    }
+  }
+
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      if (entries.some(function(e){ return e.isIntersecting; })) { io.disconnect(); start(); }
+    }, { rootMargin: '200px' });
+    io.observe(host);
+  } else { start(); }
+
+  scrollEl.addEventListener('scroll', function(){
+    if (!pageEls.length) return;
+    var top = scrollEl.getBoundingClientRect().top, mid = scrollEl.clientHeight / 3, n = 1;
+    for (var i = 0; i < pageEls.length; i++){
+      if (pageEls[i].getBoundingClientRect().top - top <= mid) n = i + 1;
+    }
+    curEl.textContent = n;
+  });
+
+  host.addEventListener('click', function(e){
+    var btn = e.target.closest('.doc-btn');
+    if (!btn) return;
+    var act = btn.getAttribute('data-act');
+    if (act === 'in') { zoom = Math.min(2.4, zoom + 0.25); renderAll(); }
+    if (act === 'out') { zoom = Math.max(0.6, zoom - 0.25); renderAll(); }
+    if (act === 'full') {
+      var on = host.classList.toggle('doc-fullscreen');
+      document.body.classList.toggle('doc-lock', on);
+      setTimeout(renderAll, 60);
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && host.classList.contains('doc-fullscreen')) {
+      host.classList.remove('doc-fullscreen'); document.body.classList.remove('doc-lock'); setTimeout(renderAll, 60);
+    }
+  });
+  var rt;
+  window.addEventListener('resize', function(){
+    clearTimeout(rt);
+    rt = setTimeout(function(){ if (pdf && Math.abs(scrollEl.clientWidth - lastW) > 8) renderAll(); }, 250);
+  });
+})();
+</script>
 </body>
 </html>
