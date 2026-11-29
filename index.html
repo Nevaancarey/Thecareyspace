@@ -902,11 +902,14 @@
               <div class="tech-stat"><strong>T-Works</strong><span>Hyderabad, May 2025</span></div>
             </div>
 
+            <div class="card-float-block">
+            <div class="doc-side">
+              <figure style="margin:0;">
+                <img src="assets/cubesat-photo.jpg" alt="Model CubeSat with a NodeMCU board and BME280 sensor mounted in a slotted wooden frame" style="width:100%; display:block; border:1px solid var(--line); border-radius:3px;">
+                <figcaption class="tech-hint" style="margin-top:6px;">My model CubeSat, with the code open on the laptop behind it.</figcaption>
+              </figure>
+            </div>
             <h4>The CubeSat I Built:</h4>
-            <figure style="margin:0 0 14px;">
-              <img src="assets/cubesat-photo.jpg" alt="Model CubeSat with a NodeMCU board and BME280 sensor mounted in a slotted wooden frame" style="width:100%; display:block; border:1px solid var(--line); border-radius:3px;">
-              <figcaption class="tech-hint" style="margin-top:6px;">My model CubeSat, with the code open on the laptop behind it.</figcaption>
-            </figure>
             <ul>
               <li><strong>Structure:</strong> a wooden frame with slotted panels that hold the electronics, the same box-like form as a real CubeSat.</li>
               <li><strong>Electronics:</strong> a NodeMCU (ESP8266) Wi-Fi board and a BME280 sensor, mounted in a panel cutout so it is exposed to the air, measuring temperature, humidity, pressure and altitude.</li>
@@ -921,18 +924,57 @@
             </ul>
 
             <p>Space robots differ from Earth robots because they must handle vacuum, radiation and microgravity, and their uses range from satellite servicing to planetary exploration and supporting astronauts. A small satellite is built from a structure, solar panels for power, antennas for communication, sensors and propulsion, and each has to be small, light and reliable. On the electronics side, I learned how to read an environmental sensor over the I2C bus, how ultrasonic ranging works and why sound properties such as frequency and pitch matter (audible, infrasonic and ultrasonic ranges), and how water can be detected remotely. I also moved from Arduino boards to a Wi-Fi microcontroller, which brought networking, a web server and remote monitoring into the design, and I wrote all of it in C/C++ in the Arduino IDE.</p>
+            </div>
           </div>
         </div>
 
         <div class="card" id="box-project-0">
           <a href="#" class="card-summary">
-            <span class="mono">AUG 2023 - NOV 2023</span>
+            <span class="mono">JUN 2023 - DEC 2023</span>
             <h3>Quadcopter using Arduino Microcontroller</h3>
-            <p>My most challenging early build - Arduino isn't suited for stable flight control, but after months of iteration, produced a working flying quadcopter.</p>
+            <p>My most challenging early build - after about six months of iteration, an Arduino quadcopter that took off, landed and flew in every direction.</p>
             <span class="card-toggle">View full project details &#9662;</span>
           </a>
           <div class="card-details">
-            <p>Full project details coming soon.</p>
+            <p>My first drone: an Arduino Uno quadcopter on an F450 frame, with an MPU-6050 gyroscope and accelerometer for auto-levelling. I wired it, calibrated every subsystem and flashed the flight controller firmware for the S.P.A.R.K. Expo in Grade 9. It is also the build that showed me where Arduino stops being enough for flight, which led me to Pixhawk.</p>
+            <div class="tech-stats">
+              <div class="tech-stat"><strong>250 Hz</strong><span>control loop, 4 ms per cycle</span></div>
+              <div class="tech-stat"><strong>ATmega328P</strong><span>Arduino Uno flight controller</span></div>
+              <div class="tech-stat"><strong>4 motors</strong><span>F450 frame, 8-inch props</span></div>
+            </div>
+
+            <h4>The Build:</h4>
+            <figure style="margin:0 0 14px;">
+              <img src="assets/arduino-quadcopter.jpg" alt="Arduino Uno quadcopter on an F450 frame with green propellers" style="width:100%; display:block; border:1px solid var(--line); border-radius:3px;">
+              <figcaption class="tech-hint" style="margin-top:6px;">The Arduino quadcopter with its motors spinning.</figcaption>
+            </figure>
+            <ul>
+              <li><strong>Frame and power:</strong> an F450 frame with an integrated power distribution board, 30 A ESCs soldered to it, an XT60 battery connector and a LiPo battery.</li>
+              <li><strong>Propulsion:</strong> four outrunner brushless motors, each with its own ESC, running 8-inch propellers instead of 10-inch ones for a better response and less load on the motors and ESCs. Two diagonal motors spin clockwise and two counter-clockwise, so their torques cancel and yaw stays balanced.</li>
+              <li><strong>Flight controller:</strong> an Arduino Uno R3 with an MPU-6050 gyroscope and accelerometer on the I2C bus. The ESC signal wires go to pins D4&ndash;D7 and the four receiver channels to D8&ndash;D11.</li>
+              <li><strong>Radio:</strong> a FlySky FS-i6 transmitter bound to an FS-iA6B receiver on 2.4 GHz.</li>
+            </ul>
+
+            <h4>The Flight Controller:</h4>
+            
+            <ul>
+              <li><strong>Sensing:</strong> the MPU-6050 is read at 400 kHz I2C, with the gyro set to &plusmn;500 &deg;/s and the accelerometer to &plusmn;8 g, and a digital low-pass filter at about 43 Hz to cut vibration noise.</li>
+              <li><strong>Attitude estimate:</strong> gyro rates are integrated into roll and pitch angles, and a complementary filter blends in the accelerometer angle (99.96% gyro, 0.04% accelerometer) to cancel gyro drift. This is what makes auto-levelling possible.</li>
+              <li><strong>Control:</strong> a PID controller on each axis (roll and pitch P = 1.3, I = 0.04, D = 18; yaw P = 4.0, I = 0.02) with outputs limited to &plusmn;400 &micro;s. The outputs are mixed with the throttle to set each of the four motors.</li>
+              <li><strong>Motor signals:</strong> each ESC gets a 1000&ndash;2000 &micro;s pulse every 4 ms. The pulses are generated by switching port registers directly, because the standard digital write is too slow to keep the loop at exactly 250 Hz.</li>
+              <li><strong>Receiver input:</strong> pin-change interrupts on D8&ndash;D11 time each pulse with <code>micros()</code>, and the readings are scaled to 1000&ndash;1500&ndash;2000 &micro;s using the stick end points stored during setup.</li>
+              <li><strong>Battery compensation:</strong> the battery voltage is read through a resistor divider and a filter, and the motor pulses are boosted as the voltage drops so the thrust stays consistent.</li>
+            </ul>
+
+            <h4>Setup and Calibration:</h4>
+            <ul>
+              <li><strong>Setup program:</strong> detects the receiver channels and which stick is which, finds the gyro, works out its axes by lifting and rotating the frame, and saves everything to the Arduino&rsquo;s EEPROM with a signature check.</li>
+              <li><strong>Gyro calibration:</strong> averages 2,000 readings at start-up to remove the gyro offset, so the frame has to sit perfectly still and flat.</li>
+              <li><strong>ESC calibration:</strong> every ESC is set to the same 1000 &micro;s and 2000 &micro;s end points, so all four motors respond identically.</li>
+              <li><strong>Vibration testing:</strong> each motor and propeller is run alone while the accelerometer measures vibration, and propellers are balanced with small pieces of tape until the readings drop.</li>
+            </ul>
+
+            <p>I spent about six months on this build, leading up to the S.P.A.R.K. Expo in December 2023, and most of what I learned came from the problems. Loose jumper wires caused random failures, the ESCs needed individual calibration several times, and the transmitter had to be bound to the receiver before programming. The gyro only calibrated correctly when the frame was perfectly flat, the EEPROM had to be cleared each time I reprogrammed, and the green propellers proved far tougher than the black ones. Early test runs lifted on one side until the calibration and trims were right, which taught me how much flight control depends on clean sensor data and well-tuned loop timing. The finished quadcopter flew like a conventional drone: it took off, landed, and flew forward and backward under manual control. Its flight characteristics showed the limits of the platform. The controller only stabilises attitude, with no barometer, compass or GPS in the loop, so it had no altitude hold or position hold and showed slow horizontal drift and small altitude variations that I corrected by hand on the sticks. Closing those loops needs a faster processor and more sensors, plus GPS, telemetry and FPV, which is why my next build used a Pixhawk.</p>
           </div>
         </div>
 
