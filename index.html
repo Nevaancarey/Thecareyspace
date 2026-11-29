@@ -895,7 +895,32 @@
             <span class="card-toggle">View full project details &#9662;</span>
           </a>
           <div class="card-details">
-            <p>Full project details coming soon.</p>
+            <p>A space robotics camp at T-Works, Hyderabad (Telangana&rsquo;s government prototyping hub), part of The Great Indian Innovation Camp 2025 and run with KitOLit. I designed and built my first model CubeSat: a slotted wooden frame carrying a Wi-Fi microcontroller and an environmental sensor.</p>
+            <div class="tech-stats">
+              <div class="tech-stat"><strong>1st CubeSat</strong><span>designed and built by me</span></div>
+              <div class="tech-stat"><strong>NodeMCU + BME280</strong><span>Wi-Fi board and sensor</span></div>
+              <div class="tech-stat"><strong>T-Works</strong><span>Hyderabad, May 2025</span></div>
+            </div>
+
+            <h4>The CubeSat I Built:</h4>
+            <figure style="margin:0 0 14px;">
+              <img src="assets/cubesat-photo.jpg" alt="Model CubeSat with a NodeMCU board and BME280 sensor mounted in a slotted wooden frame" style="width:100%; display:block; border:1px solid var(--line); border-radius:3px;">
+              <figcaption class="tech-hint" style="margin-top:6px;">My model CubeSat, with the code open on the laptop behind it.</figcaption>
+            </figure>
+            <ul>
+              <li><strong>Structure:</strong> a wooden frame with slotted panels that hold the electronics, the same box-like form as a real CubeSat.</li>
+              <li><strong>Electronics:</strong> a NodeMCU (ESP8266) Wi-Fi board and a BME280 sensor, mounted in a panel cutout so it is exposed to the air, measuring temperature, humidity, pressure and altitude.</li>
+              <li><strong>Code:</strong> written in C/C++ in the Arduino IDE. It initialises the sensor over I2C at address 0x76, halts with a serial error if no valid BME280 is found, reads the sensor every 3 seconds, and serves the data over Wi-Fi from an <code>ESP8266WebServer</code> on port 80.</li>
+            </ul>
+
+            <h4>What I Built:</h4>
+            <ul>
+              <li><strong>Model CubeSat:</strong> the NodeMCU and BME280 telemetry unit above, with readings available to any device on the same Wi-Fi network, like a satellite sending data to a ground station.</li>
+              <li><strong>Water-detection satellite model:</strong> a microcontroller reading a water sensor, with program logic that compares the readings against a threshold to flag water, simulating how a spacecraft searches for water on the Moon or Mars.</li>
+              <li><strong>Comet-detection satellite model:</strong> an ultrasonic sensor that emits a sound pulse and times the returning echo, so distance is d = v &times; t / 2 (speed of sound times round-trip time, halved), used to detect an approaching object.</li>
+            </ul>
+
+            <p>Space robots differ from Earth robots because they must handle vacuum, radiation and microgravity, and their uses range from satellite servicing to planetary exploration and supporting astronauts. A small satellite is built from a structure, solar panels for power, antennas for communication, sensors and propulsion, and each has to be small, light and reliable. On the electronics side, I learned how to read an environmental sensor over the I2C bus, how ultrasonic ranging works and why sound properties such as frequency and pitch matter (audible, infrasonic and ultrasonic ranges), and how water can be detected remotely. I also moved from Arduino boards to a Wi-Fi microcontroller, which brought networking, a web server and remote monitoring into the design, and I wrote all of it in C/C++ in the Arduino IDE.</p>
           </div>
         </div>
 
