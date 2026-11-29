@@ -943,17 +943,21 @@
               <div class="tech-stat"><strong>4 motors</strong><span>F450 frame, 8-inch props</span></div>
             </div>
 
-            <h4>The Build:</h4>
-            <figure style="margin:0 0 14px;">
+            <div class="card-float-block">
+            <div class="doc-side" style="width:36%;max-width:36%;">
+              <figure style="margin:0;">
               <img src="assets/arduino-quadcopter.jpg" alt="Arduino Uno quadcopter on an F450 frame with green propellers" style="width:100%; display:block; border:1px solid var(--line); border-radius:3px;">
               <figcaption class="tech-hint" style="margin-top:6px;">The Arduino quadcopter with its motors spinning.</figcaption>
             </figure>
+            </div>
+            <h4>The Build:</h4>
             <ul>
               <li><strong>Frame and power:</strong> an F450 frame with an integrated power distribution board, 30 A ESCs soldered to it, an XT60 battery connector and a LiPo battery.</li>
               <li><strong>Propulsion:</strong> four outrunner brushless motors, each with its own ESC, running 8-inch propellers instead of 10-inch ones for a better response and less load on the motors and ESCs. Two diagonal motors spin clockwise and two counter-clockwise, so their torques cancel and yaw stays balanced.</li>
               <li><strong>Flight controller:</strong> an Arduino Uno R3 with an MPU-6050 gyroscope and accelerometer on the I2C bus. The ESC signal wires go to pins D4&ndash;D7 and the four receiver channels to D8&ndash;D11.</li>
               <li><strong>Radio:</strong> a FlySky FS-i6 transmitter bound to an FS-iA6B receiver on 2.4 GHz.</li>
             </ul>
+            </div>
 
             <h4>The Flight Controller:</h4>
             
@@ -974,7 +978,7 @@
               <li><strong>Vibration testing:</strong> each motor and propeller is run alone while the accelerometer measures vibration, and propellers are balanced with small pieces of tape until the readings drop.</li>
             </ul>
 
-            <p>I spent about six months on this build, leading up to the S.P.A.R.K. Expo in December 2023, and most of what I learned came from the problems. Loose jumper wires caused random failures, the ESCs needed individual calibration several times, and the transmitter had to be bound to the receiver before programming. The gyro only calibrated correctly when the frame was perfectly flat, the EEPROM had to be cleared each time I reprogrammed, and the green propellers proved far tougher than the black ones. Early test runs lifted on one side until the calibration and trims were right, which taught me how much flight control depends on clean sensor data and well-tuned loop timing. The finished quadcopter flew like a conventional drone: it took off, landed, and flew forward and backward under manual control. Its flight characteristics showed the limits of the platform. The controller only stabilises attitude, with no barometer, compass or GPS in the loop, so it had no altitude hold or position hold and showed slow horizontal drift and small altitude variations that I corrected by hand on the sticks. Closing those loops needs a faster processor and more sensors, plus GPS, telemetry and FPV, which is why my next build used a Pixhawk.</p>
+            <p>I spent about six months on this build, leading up to the S.P.A.R.K. Expo in December 2023, and most of what I learned came from the problems. Loose jumper wires caused random failures, the ESCs needed individual calibration several times, and the transmitter had to be bound to the receiver before programming. The gyro only calibrated correctly when the frame was perfectly flat, the EEPROM had to be cleared each time I reprogrammed, and the green propellers proved far tougher than the black ones. Early test runs drifted to one side until the calibration, transmitter trims and the controller&rsquo;s position on the frame were right, and the drone flipped on the ground until I corrected a motor layout and direction mismatch by swapping two motor wires. Fixing these taught me how much flight control depends on clean sensor data and well-tuned loop timing. The finished quadcopter flew like a conventional drone: it took off, landed, and flew forward and backward under manual control. Its flight characteristics showed the limits of the platform. The controller only stabilises attitude, with no barometer, compass or GPS in the loop, so it had no altitude hold or position hold and showed slow horizontal drift and small altitude variations that I corrected by hand on the sticks. Closing those loops needs a faster processor and more sensors, plus GPS, telemetry and FPV, which is why my next build used a Pixhawk.</p>
           </div>
         </div>
 
@@ -986,7 +990,34 @@
             <span class="card-toggle">View full project details &#9662;</span>
           </a>
           <div class="card-details">
-            <p>Full project details coming soon.</p>
+            <p>The next step after my Arduino quadcopter: a drone rebuilt around a Pixhawk 2.4.8 flight controller, with GPS, radio telemetry and a live FPV video link. I compared flight controllers first, chose Pixhawk for its open ArduPilot software and flight modes, then built, configured and debugged the whole system.</p>
+            <div class="tech-stats">
+              <div class="tech-stat"><strong>32-bit ARM</strong><span>Pixhawk 2.4.8 flight controller</span></div>
+              <div class="tech-stat"><strong>5.8 GHz</strong><span>FPV video link, 600 mW, 48 channels</span></div>
+              <div class="tech-stat"><strong>GPS + telemetry</strong><span>position data and a live ground link</span></div>
+            </div>
+
+            <h4>Choosing the Flight Controller:</h4>
+            <p>I compared the APM 2.8, DJI NAZA-M Lite, KK 2.1.5 and Pixhawk. APM and Pixhawk run open-source firmware with many flight modes and full parameter access, while the KK board and NAZA are closed. APM 2.8 was also losing software support. Pixhawk gave a 32-bit processor with room for GPS, telemetry and FPV, which the Arduino Uno could not offer.</p>
+
+            <h4>The System:</h4>
+            <ul>
+              <li><strong>Flight controller:</strong> Pixhawk 2.4.8 running ArduPilot, with a safety switch, buzzer, micro SD card for logging and an anti-vibration mount.</li>
+              <li><strong>Navigation:</strong> an M7N/M8N GPS module with compass on a folding mast, so it sits clear of the electronics, plus a power module that measures battery voltage and current.</li>
+              <li><strong>Telemetry:</strong> a radio telemetry link between the drone and the ground station laptop, for live status and parameter changes.</li>
+              <li><strong>FPV link:</strong> a TS832 5.8 GHz, 600 mW, 48-channel video transmitter with a 100 TVL camera on the drone, and a Skydroid 5.8 GHz UVC receiver that shows the video on an Android phone over OTG.</li>
+              <li><strong>Software:</strong> Mission Planner for firmware loading, calibration and configuration.</li>
+            </ul>
+
+            <h4>Troubleshooting:</h4>
+            <ul>
+              <li><strong>Twitching motors:</strong> isolated to an intermittent connection fault between the ESCs and the motors, and fixed by re-soldering every loose motor pin.</li>
+              <li><strong>Firmware upload failure:</strong> the Pixhawk would not accept new firmware through the normal route, so I forced it into bootloader mode and flashed it from there.</li>
+              <li><strong>Persistent arming failures:</strong> the board kept failing its pre-arm self-checks even with a correct configuration, and I traced this to a faulty flight controller unit. Because the failures came from the hardware fault and not from my setup, I overrode the pre-arm checks through the arming-check parameter so I could continue.</li>
+              <li><strong>GPS accuracy (HDOP):</strong> the position estimate improved once the module was calibrated and raised on a stand, clear of the frame&rsquo;s electronics.</li>
+            </ul>
+
+            <p>Moving from an Arduino Uno to Pixhawk changed the problem from writing a control loop to configuring and validating a complete flight system. I learned how a 32-bit controller fuses gyro, accelerometer, compass, barometer and GPS data into one attitude and position estimate, and how arming checks, calibration order and sensor placement decide whether that estimate can be trusted. Low-quality wires caused port errors, so cable quality became part of the debugging. The result was a drone with position data, telemetry and a live camera feed that I could fly and monitor from the ground, which is the foundation for the solar-powered drone research I did later.</p>
           </div>
         </div>
 
