@@ -1096,31 +1096,7 @@
             <span class="card-toggle">View full project details &#9662;</span>
           </a>
           <div class="card-details">
-            <h4>The Question:</h4>
-            <p>Which way of removing orbital debris actually works best? This independent report compares robotic arms, deployable nets and electrodynamic tethers on readiness, cost, risk and scalability, then proposes using them together.</p>
-            <div class="tech-stats">
-              <div class="tech-stat"><strong>36,000</strong><span>objects larger than 10 cm</span></div>
-              <div class="tech-stat"><strong>~1 million</strong><span>objects of 1&ndash;10 cm</span></div>
-              <div class="tech-stat"><strong>130 million</strong><span>objects smaller than 1 cm</span></div>
-            </div>
-            <p class="tech-hint">Counts as estimated by ESA in 2025.</p>
-
-            <h4>How They Compare:</h4>
-            <table class="card-cost-table card-left-table tech-compare">
-              <thead><tr><th>Factor</th><th>Robotic arms</th><th>Deployable nets</th><th>Electrodynamic tethers</th></tr></thead>
-              <tbody>
-                <tr><td>Readiness</td><td>High (ETS-VII, Orbital Express)</td><td>Demonstrated (RemoveDEBRIS)</td><td>Mid, no flagship flight yet</td></tr>
-                <tr><td>Best targets</td><td>Large, intact objects</td><td>Small to medium, irregular</td><td>Cooperative or already captured</td></tr>
-                <tr><td>After capture</td><td>Strongest control</td><td>Compliant, towing to solve</td><td>Needs libration control</td></tr>
-                <tr><td>Mass and cost</td><td>Heaviest</td><td>Low and simple</td><td>No propellant, low lifecycle cost</td></tr>
-                <tr><td>Scalability</td><td>Limited, one target at a time</td><td>Good for many small targets</td><td>Excellent across a fleet</td></tr>
-              </tbody>
-            </table>
-
-            <h4>The Hybrid Proposal:</h4>
-            <p>No single method covers every debris class. An <strong>arm</strong> handles large, high-risk objects, a <strong>net</strong> captures smaller or less predictable ones, and an <strong>electrodynamic tether</strong> provides the propellantless disposal.</p>
-
-            <h4>Read the Report:</h4>
+            <div class="card-float-block">
             <div class="doc-side">
             <div class="doc-viewer" data-pdf="assets/space-sweepers-excerpt.pdf">
               <div class="doc-bar">
@@ -1136,6 +1112,65 @@
               <div class="doc-foot">Cover &middot; Abstract &middot; Introduction &middot; Robotic arms &middot; Net capture &middot; Post-capture control and cost. <a href="assets/space-sweepers-excerpt.pdf" target="_blank" rel="noopener">Open as PDF</a></div>
             </div>
             </div>
+            <h4>The Question:</h4>
+            <p>Thousands of dead satellites, spent rocket stages and fragments circle Earth at orbital speed, and passive measures alone will not stabilise the problem. This independent report compares the main ways of removing debris actively, judges them on technical feasibility, operational risk, cost-effectiveness and scalability, and analyses the three most promising in depth: <strong>robotic arms, deployable nets and electrodynamic tethers</strong>.</p>
+            <p>It then proposes using all three together.</p>
+            <div class="tech-stats">
+              <div class="tech-stat"><strong>36,000</strong><span>objects larger than 10 cm</span></div>
+              <div class="tech-stat"><strong>~1 million</strong><span>objects of 1&ndash;10 cm</span></div>
+              <div class="tech-stat"><strong>130 million</strong><span>objects smaller than 1 cm</span></div>
+            </div>
+            <p class="tech-hint">Counts as estimated by ESA in 2025.</p>
+
+            <h4>What I Compared:</h4>
+            <p>Legacy methods (tethers, nets, harpoons, robotic arms, the ion beam shepherd, ground-based lasers) are more mature but often limited by target type, cost and scale. Emerging ones (eddy-current detumbling, drag sails, foam encasement, AI-coordinated CubeSat swarms, gecko-inspired grippers) are promising but less proven. Each was tabulated by operating principle, technology readiness level (TRL), advantages and limitations before the three finalists were picked.</p>
+            </div>
+
+            <h4>The Three Shortlisted Methods:</h4>
+            <p class="tech-hint">Tap a heading to open the details.</p>
+            <details class="tech-acc">
+              <summary><span class="ta-title">Robotic arms and capture mechanisms</span><span class="ta-key">Most precise, for large intact targets</span></summary>
+              <ul>
+                <li>Flight heritage: Japan&rsquo;s ETS-VII (1997&ndash;1999) tested autonomous rendezvous and free-flying space-robot control. DARPA&rsquo;s Orbital Express (2007) demonstrated autonomous capture, docking and fluid transfer.</li>
+                <li>How it works: the servicer approaches on its own, estimates the target&rsquo;s pose, slows its tumble, then grasps it with an end-effector. After capture, coordinated arm and base control keep it stable before it re-orbits or deorbits the target.</li>
+                <li>Strengths: high-precision capture and the strongest control after capture, ideal for upper stages and defunct satellite buses.</li>
+                <li>Risks: controlled contact with a fast-tumbling body is hard, and the system adds mass, power and sensing. Each target needs its own approach, so it suits targeted removals, not fleets.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">Deployable nets</span><span class="ta-key">Simple and forgiving, for small to medium debris</span></summary>
+              <ul>
+                <li>Flight heritage: the RemoveDEBRIS mission (2018&ndash;2019) captured a deployed simulated target in a net in orbit and towed it.</li>
+                <li>How it works: the net is thrown open by weights, wraps the target, and tether lines cinch it so it can be towed, slowed by drag, or handed to a deorbit device.</li>
+                <li>Strengths: no rigid contact at first touch, so it forgives uncertainty about shape, and it captures from a safer standoff distance. It is low in mass and mechanically simple.</li>
+                <li>Risks: incomplete wrapping, lines snagging on appendages, extra fragments from protrusions, and unstable towing. Very high spin rates reduce capture odds.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">Electrodynamic tethers (EDTs)</span><span class="ta-key">No propellant, for deorbiting at scale</span></summary>
+              <ul>
+                <li>How it works: a long conductive tether moving through Earth&rsquo;s magnetic field carries a current whose Lorentz force drags the object down until it re-enters, with no propellant used.</li>
+                <li>Design ideas: tape-shaped tethers collect more current and survive micrometeoroids better, and low-work-function coatings remove the need for an active cathode. The E.T.PACK programme is developing a bolt-on deorbit kit.</li>
+                <li>Strengths: propellantless &Delta;v from low-mass hardware, giving strong lifecycle economics for whole constellations.</li>
+                <li>Risks: tether survival, safe deployment of a long flexible body, and dependence on geomagnetic latitude and plasma density.</li>
+                <li>Important distinction: an EDT is a deorbit method, not a capture method. It works as an end-of-life kit or as the disposal stage after another mechanism has captured the target.</li>
+              </ul>
+            </details>
+
+            <h4>How They Compare:</h4>
+            <table class="card-cost-table card-left-table tech-compare">
+              <thead><tr><th>Factor</th><th>Robotic arms</th><th>Deployable nets</th><th>Electrodynamic tethers</th></tr></thead>
+              <tbody>
+                <tr><td>Readiness</td><td>High (ETS-VII, Orbital Express)</td><td>Demonstrated (RemoveDEBRIS)</td><td>Mid, no flagship flight yet</td></tr>
+                <tr><td>Best targets</td><td>Large, intact objects</td><td>Small to medium, irregular</td><td>Cooperative or already captured</td></tr>
+                <tr><td>After capture</td><td>Strongest control</td><td>Compliant, towing to solve</td><td>Needs libration control</td></tr>
+                <tr><td>Mass and cost</td><td>Heaviest</td><td>Low and simple</td><td>No propellant, low lifecycle cost</td></tr>
+                <tr><td>Scalability</td><td>Limited, one target at a time</td><td>Good for many small targets</td><td>Excellent across a fleet</td></tr>
+              </tbody>
+            </table>
+
+            <h4>The Hybrid Proposal:</h4>
+            <p>No single method covers every debris class. A <strong>robotic arm</strong> grapples large, high-risk objects with precision. A <strong>net</strong> captures smaller or less predictable targets from a standoff distance. An <strong>electrodynamic tether</strong> then provides the propellantless disposal stage, either after capture or built into cooperative spacecraft from the start. Each method gets the job it does best, which keeps overall risk and cost low while covering the widest range of debris.</p>
           </div>
         </div>
 
@@ -1155,11 +1190,57 @@
           <a href="#" class="card-summary">
             <span class="mono">JUN 2025 - JUL 2025</span>
             <h3>Astrophysics Workshop &amp; Training</h3>
-            <p>30-day workshop covering observational techniques through to stellar astrophysics, gravitational waves, and high-energy physics - assessment cleared with flying colors.</p>
+            <p>Completed a nine-module astrophysics programme with IIT Madras&rsquo;s Mechanica 2025, from orbital mechanics and stellar physics to cosmology and gravitational waves, and cleared the final assessment. The physics behind my space robotics work.</p>
             <span class="card-toggle">View full project details &#9662;</span>
           </a>
           <div class="card-details">
-            <p>Full project details coming soon.</p>
+            <p>A 30-day, nine-module astrophysics programme from Edutech Life with Mechanica 2025 at IIT Madras, which I completed and cleared by assessment, to understand the space my robots are meant to work in.</p>
+            <div class="tech-stats">
+              <div class="tech-stat"><strong>9 modules</strong><span>telescopes to gravitational waves</span></div>
+              <div class="tech-stat"><strong>~4 hrs/day</strong><span>for 30 days, alongside school</span></div>
+              <div class="tech-stat"><strong>IIT Madras</strong><span>Mechanica 2025, certificate issued</span></div>
+            </div>
+
+            <h4>The Physics I Worked Through:</h4>
+            <p class="tech-hint">Tap a heading to open the details.</p>
+            <details class="tech-acc">
+              <summary><span class="ta-title">Orbits and gravitation</span></summary>
+              <ul>
+                <li>Newton&rsquo;s laws applied to celestial bodies: the two-body problem, the restricted three-body problem, tides and spin-orbit coupling.</li>
+                <li>Orbital elements, escape velocity and the Hohmann transfer orbit, the fuel-efficient way to move a spacecraft between two orbits.</li>
+                <li>Computational methods used in the field, such as N-body simulation and GPU computing.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">Light, instruments and data</span></summary>
+              <ul>
+                <li>Telescope design (refracting, reflecting, Schmidt, multi-mirror, space-based) and imaging from radio to X-ray.</li>
+                <li>Spectroscopy, photometry, interferometry, light curves and adaptive optics, plus the Stefan&ndash;Boltzmann law and the mass&ndash;luminosity relation.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">Stars, galaxies and the Milky Way</span></summary>
+              <ul>
+                <li>Star formation, nucleosynthesis, the HR diagram, spectral classes, and the end states: white dwarfs, neutron stars and black holes.</li>
+                <li>Galaxy types, active galactic nuclei, quasars, and the supermassive black hole Sagittarius A* at the centre of the Milky Way.</li>
+              </ul>
+            </details>
+            <details class="tech-acc">
+              <summary><span class="ta-title">Cosmology and high-energy astrophysics</span></summary>
+              <ul>
+                <li>The Big Bang, inflation, cosmic microwave background, dark matter and dark energy, and large-scale structure.</li>
+                <li>Gravitational-wave astronomy (LIGO/Virgo), gamma-ray bursts, cosmic rays and neutrinos.</li>
+                <li>Exoplanet detection by transit, radial velocity, lensing and direct imaging, plus habitability, the Drake equation and the Fermi paradox.</li>
+              </ul>
+            </details>
+
+            <h4>Where It Leads:</h4>
+            <ul>
+              <li><strong>Space Sweepers:</strong> orbital mechanics, escape velocity and transfer orbits are exactly what a debris-removal chaser has to work with, and I wrote that report in the months following this programme.</li>
+              <li><strong>S.H.A.N.I.:</strong> this builds on the knowledge from my Titan sample collector work. After S.H.A.N.I., I wanted to go deeper and wider into the astrophysics behind it: Solar System bodies, orbits and entry trajectories.</li>
+              <li><strong>Solar drone project (CIPQ):</strong> radiation, light and energy budgets from the thermodynamics module connect to the solar-powered quadcopter research I began in November 2025.</li>
+              <li><strong>Next:</strong> the foundation for what I want to study at university, electronics and robotics engineering aimed at space.</li>
+            </ul>
           </div>
         </div>
 
