@@ -1276,21 +1276,19 @@
           <a href="#" class="card-summary">
             <span class="mono">APR 2026</span>
             <h3>Build Guild - Micro Drone &amp; First PCB</h3>
-            <p>Assembled and flight-tested a micro drone in a team challenge at BluePrint 26, finishing 2nd among 150+ participants, and designed and ordered my first PCB, an NFC tag board.</p>
+            <p>BluePrint 26 Build Guild: a team drone challenge plus a PCB design workshop and competition, where I designed and fabricated an NFC tag board. 2nd place among 150+ participants.</p>
             <span class="card-toggle">View full project details &#9662;</span>
           </a>
           <div class="card-details">
-            <p>BluePrint 26 was an in-person Build Guild hardware meetup, and I took a day away from board exam preparation to attend it. After workshops and technical sessions, the day ended with hands-on drone assembly, flight testing and a competitive challenge. My team finished 2nd among more than 150 participants.</p>
+            <p>BluePrint 26 was an in-person Build Guild hardware meetup with two competitive tracks. In the drone track my team assembled and flight-tested a micro drone and competed against the other teams. In the PCB track I took a workshop and competition from schematic to a manufactured board, designing an NFC tag PCB in EasyEDA and fabricating it through JLCPCB. I finished 2nd among more than 150 participants, and attended it as a one-day break from board exam preparation.</p>
             <div class="tech-stats">
               <div class="tech-stat"><strong>2nd place</strong><span>among 150 participants</span></div>
-              <div class="tech-stat"><strong>Micro drone</strong><span>won as a prize</span></div>
-              <div class="tech-stat"><strong>thecareyspace.xyz</strong><span>domain name won</span></div>
-              <div class="tech-stat"><strong>EasyEDA coupons</strong><span>won as a prize</span></div>
-              <div class="tech-stat"><strong>Certificates</strong><span>won as a prize</span></div>
-              <div class="tech-stat"><strong>Free PCBs</strong><span>won as a prize</span></div>
+              <div class="tech-stat"><strong>Micro drone</strong></div>
+              <div class="tech-stat"><strong>thecareyspace.xyz</strong><span>fully funded custom domain</span></div>
+              <div class="tech-stat"><strong>EasyEDA coupons</strong></div>
+              <div class="tech-stat"><strong>Certificates</strong></div>
+              <div class="tech-stat"><strong>Free PCBs</strong></div>
             </div>
-
-
 
             <div class="card-float-block">
             <div class="doc-side" style="width:36%;max-width:36%;">
@@ -1299,10 +1297,11 @@
                 <figcaption class="tech-hint" style="margin-top:6px;">At the BluePrint 26 prize presentation.</figcaption>
               </figure>
             </div>
-            <h4>The Build Guild Challenge:</h4>
+            <h4>The Drone Challenge:</h4>
             <ul>
-              <li><strong>Assembly:</strong> built a micro drone by hand during the event.</li>
-              <li><strong>Flight testing:</strong> tested the drone in flight and used the results in the challenge that closed the day.</li>
+              <li><strong>Assembly:</strong> my team built a micro drone by hand during the event, working from a kit.</li>
+              <li><strong>Flight testing:</strong> we flight-tested the drone before the challenge.</li>
+              <li><strong>Competition:</strong> the day closed with a competitive challenge between teams, and my team placed 2nd among more than 150 participants.</li>
             </ul>
             </div>
 
@@ -1313,10 +1312,11 @@
                 <figcaption class="tech-hint" style="margin-top:6px;">The PCB layout in EasyEDA.</figcaption>
               </figure>
             </div>
-            <h4>My First PCB: an NFC Tag Board</h4>
+            <h4>PCB Design Workshop and Competition: an NFC Tag Board</h4>
             <ul>
-              <li><strong>Schematic:</strong> drawn in EasyEDA around a 13.56 MHz NFC tag IC with a 25 &times; 48 mm NFC antenna, an LED, a 220 nF capacitor and a 47 &Omega; resistor, using net labels to connect the circuit.</li>
-              <li><strong>Layout:</strong> converted the schematic into a PCB with component placement and trace routing, then checked it with design rule checks (DRC) and electrical rule checks (ERC).</li>
+              <li><strong>Circuit:</strong> a 13.56 MHz NFC tag IC connected to a 25 &times; 48 mm NFC antenna through its LA and LB pins, with a 220 nF capacitor, and an LED driven from the IC's VOUT pin through a 47 &Omega; current-limiting resistor.</li>
+              <li><strong>Schematic capture:</strong> drew the circuit in EasyEDA, selected the components, and used net labels (LA, LB, VSS, VOUT) to manage connectivity between parts of the schematic.</li>
+              <li><strong>Layout:</strong> converted the schematic into a two-layer PCB, with component placement, trace routing and the antenna coil routed as copper traces around the board.</li>
             </ul>
             </div>
 
@@ -1328,8 +1328,9 @@
               </figure>
             </div>
             <ul>
-              <li><strong>Inspection:</strong> used the 3D view to inspect the board before fabrication.</li>
-              <li><strong>Silkscreen:</strong> used EasyEDA's multi-colour silkscreen to put an Iron Man design on the board.</li>
+              <li><strong>Verification:</strong> ran design rule checks (DRC) and electrical rule checks (ERC), then used the 3D view to inspect the board and its layer stack before fabrication.</li>
+              <li><strong>Board stack-up:</strong> 1.6 mm FR-4 with 0.035 mm copper on the top and bottom layers and a 1.510 mm dielectric between them.</li>
+              <li><strong>Silkscreen:</strong> used EasyEDA's multi-colour silkscreen to print an Iron Man image across the board.</li>
             </ul>
             </div>
 
@@ -1342,12 +1343,13 @@
             </div>
             <h4>Fabrication:</h4>
             <ul>
-              <li><strong>Specification:</strong> reviewed the manufacturing specification before ordering: ENIG surface finish, FR-4 TG135 substrate, tented vias and IPC Class 2 standard.</li>
+              <li><strong>Manufacturing files:</strong> generated the fabrication files from EasyEDA.</li>
+              <li><strong>Specification:</strong> reviewed the board specification before ordering: ENIG surface finish, FR-4 TG135 substrate, tented vias and IPC Class 2 manufacturing standard.</li>
               <li><strong>Order:</strong> placed the order through JLCPCB and received the finished boards at home.</li>
             </ul>
             </div>
 
-            <p>Both projects ended in real hardware: a drone assembled and flown against other teams in a single day, and a PCB that went from a schematic to a board made by a manufacturer. The PCB taught me how engineers turn a circuit idea into a design that can actually be built, and the Build Guild day was a chance to do what I enjoy most, building drones, alongside a community of other builders.</p>
+            <p>Both tracks ended in real hardware. The drone had to be assembled and flight-tested in a single day, and the PCB had to go from a circuit idea to a manufacturable design that was fabricated and delivered. The PCB work showed me how much engineering sits behind a simple board, from connectivity and design rules to the layer stack and manufacturing standards, and the drone day let me do what I enjoy most, building drones, alongside a community of other builders.</p>
           </div>
         </div>
 
